@@ -1,10 +1,10 @@
 const KEY = "apquiz.v1";
-let store = { subj: {}, miss: {} };
+let store = { subj: {}, miss: {}, bm: {} };
 try { Object.assign(store, JSON.parse(localStorage[KEY])); } catch (e) {}
 const save = () => { try { localStorage[KEY] = JSON.stringify(store); } catch (e) {} };
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h.toString(36); };
 const ids = new Set();
-const bank = QUESTIONS.map(([subject, q, answer, wrong, exp, cls]) => ({ subject, q, answer, wrong, exp, cls, id: hash(q) }))
+const bank = QUESTIONS.map(([subject, q, answer, wrong, exp, t]) => ({ subject, q, answer, wrong, exp, ...(typeof t === "number" ? { cls: t } : t), id: hash(q) }))
   .filter(x => {
     const ok = x.q && x.answer && Array.isArray(x.wrong) && x.wrong.length === 3 && !x.wrong.includes(x.answer) && !ids.has(x.id);
     if (!ok) console.warn("Skipped bad question:", x.q); else ids.add(x.id);
@@ -17,46 +17,53 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const btn = (text, cls, fn, off) => { const b = el("button", cls, text); b.onclick = fn; b.disabled = !!off; return b; };
 
-let sel = new Set(), selC = new Set(), cfg = { src: "all", mode: "practice", n: 10, neg: 1 / 3 }, S = null, timer = null;
+let sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
 
 function home() {
   clearInterval(timer); S = null; app.replaceChildren();
   const inSrc = q => cfg.src === "all" || (cfg.src === "ncert" ? q.cls : !q.cls);
-  const all = [...new Set(bank.map(q => q.subject))];
-  const subjects = [...new Set(bank.filter(inSrc).map(q => q.subject))];
-  sel = new Set([...sel].filter(s => subjects.includes(s)));
+  const uniq = a => [...new Set(a.filter(x => x != null))];
+  const keep = (set, items) => [...set].forEach(x => items.includes(x) || set.delete(x));
+  const base = bank.filter(inSrc), all = uniq(bank.map(q => q.subject)), subjects = uniq(base.map(q => q.subject));
+  keep(sel, subjects);
+  const topics = sel.size ? uniq(base.filter(q => sel.has(q.subject)).map(q => q.topic)) : [];
+  const classes = uniq(base.map(q => q.cls)).sort((a, b) => a - b), years = uniq(base.map(q => q.year)).sort((a, b) => b - a);
+  keep(topicSel, topics); keep(selC, classes); keep(yearSel, years);
+  const pass = q => inSrc(q) && (!examSel.size || !q.exam || examSel.has(q.exam)) && (!sel.size || sel.has(q.subject)) && (!topicSel.size || topicSel.has(q.topic)) && (cfg.src !== "ncert" || !selC.size || selC.has(q.cls)) && (!yearSel.size || yearSel.has(q.year));
+  const pool = bank.filter(pass);
+  const chipRow = (title, items, set, f) => {
+    const d = el("div", "chips");
+    items.forEach(s => { const b = el("button", "chip" + (set.has(s) ? " on" : ""), f(s)); b.onclick = () => { set.has(s) ? set.delete(s) : set.add(s); home(); }; d.append(b); });
+    app.append(el("h2", 0, title), d);
+  };
   const pick = (label, key, opts, f) => {
     const s = el("select");
     opts.forEach(o => { const op = el("option", 0, f(o)); op.value = o; op.selected = String(cfg[key]) === String(o); s.append(op); });
-    s.onchange = () => { cfg[key] = key === "mode" || key === "src" ? s.value : +s.value; if (key === "src") home(); };
+    s.onchange = () => { cfg[key] = +s.value; };
     return el("label", 0, label, [s]);
   };
-  const chipRow = (items, set, f) => {
-    const d = el("div", "chips");
-    items.forEach(s => { const b = el("button", "chip" + (set.has(s) ? " on" : ""), f(s)); b.onclick = () => { set.has(s) ? set.delete(s) : set.add(s); b.classList.toggle("on"); }; d.append(b); });
-    return d;
-  };
-  app.append(el("h1", 0, "Arunachal MCQ practice"), el("p", "sub", `${bank.length} questions`), el("h2", 0, "Question set"),
-    pick("Source", "src", ["all", "ncert", "other"], s => ({ all: "All questions", ncert: "NCERT only (by class)", other: "Exam GK (non-NCERT)" })[s]));
-  if (cfg.src === "ncert") {
-    const cl = [...new Set(bank.filter(q => q.cls).map(q => q.cls))].sort((a, b) => a - b);
-    selC = new Set([...selC].filter(c => cl.includes(c)));
-    app.append(el("h2", 0, "Class (none selected means all)"), chipRow(cl, selC, c => "Class " + c));
-  }
-  app.append(el("h2", 0, "Subjects (none selected means all)"), chipRow(subjects, sel, s => s));
-  app.append(el("h2", 0, "Settings"),
-    pick("Mode", "mode", ["practice", "mock"], m => m === "mock" ? "Mock test (timed)" : "Practice (instant feedback)"),
+  const tabs = el("div", "tabs");
+  [["all", "All"], ["ncert", "NCERT"], ["other", "Exam GK"]].forEach(([k, t]) => { const b = el("button", "tab" + (cfg.src === k ? " on" : ""), t); b.onclick = () => { cfg.src = k; home(); }; tabs.append(b); });
+  app.append(el("h1", 0, "Arunachal MCQ practice"), el("p", "sub", `${bank.length} questions saved`), tabs);
+  chipRow("Exam (none selected means both)", ["UPSC", "APPSC"], examSel, x => x);
+  if (cfg.src === "ncert") chipRow("Class (none selected means all)", classes, selC, c => "Class " + c);
+  chipRow("Subjects (none selected means all)", subjects, sel, s => s);
+  if (topics.length) chipRow("Topics", topics, topicSel, t => t);
+  if (years.length) chipRow("Past-year questions", years, yearSel, y => y);
+  const msg = el("p", "bad"), missed = bank.filter(q => store.miss[q.id]), marked = bank.filter(q => store.bm[q.id]);
+  const run = (n, mock) => pool.length ? begin(shuffle(pool).slice(0, n), mock) : msg.textContent = "No questions match these filters.";
+  app.append(el("h2", 0, `Practice (${pool.length} questions match)`),
     pick("Questions", "n", [10, 25, 50, 999], n => n === 999 ? "All" : n),
-    pick("Negative marking (mock)", "neg", [0, 0.25, 1 / 3], n => n === 0 ? "None" : n === 1 / 3 ? "1/3 mark" : "1/4 mark"));
-  const msg = el("p", "bad");
-  const missed = bank.filter(q => store.miss[q.id]);
-  app.append(el("div", "row", null, [
-    btn("Start", "btn", () => { const p = bank.filter(q => inSrc(q) && (!sel.size || sel.has(q.subject)) && (cfg.src !== "ncert" || !selC.size || selC.has(q.cls))); p.length ? begin(shuffle(p).slice(0, cfg.n), cfg.mode === "mock") : msg.textContent = "No questions in this selection."; }),
-    btn(`Revise mistakes (${missed.length})`, "btn alt", () => begin(shuffle(missed), false), !missed.length)]), msg);
+    el("div", "row", null, [btn("Start practice", "btn", () => run(cfg.n, false)),
+      btn(`Mistakes (${missed.length})`, "btn alt", () => begin(shuffle(missed), false), !missed.length),
+      btn(`Saved (${marked.length})`, "btn alt", () => begin(shuffle(marked), false), !marked.length)]),
+    el("h2", 0, "Mock test (timed, 72 seconds per question)"),
+    pick("Negative marking", "neg", [0, 0.25, 1 / 3], n => n === 0 ? "None" : n === 1 / 3 ? "1/3 mark" : "1/4 mark"),
+    el("div", "row", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true)))), msg);
   const rows = all.filter(s => store.subj[s]).map(s => { const { a, c } = store.subj[s]; return el("tr", 0, null, [el("td", 0, s), el("td", 0, a), el("td", 0, Math.round(100 * c / a) + "%")]); });
   if (rows.length) {
     app.append(el("h2", 0, "Your accuracy by subject"), el("table", "stats", null, [el("tr", 0, null, [el("th", 0, "Subject"), el("th", 0, "Attempted"), el("th", 0, "Correct")]), ...rows]),
-      el("div", "row", null, [btn("Reset progress", "btn alt", () => { if (confirm("Clear all saved progress?")) { store = { subj: {}, miss: {} }; save(); home(); } })]));
+      el("div", "row", null, [btn("Reset progress", "btn alt", () => { if (confirm("Clear accuracy and mistakes? Saved questions are kept.")) { store.subj = {}; store.miss = {}; save(); home(); } })]));
   }
 }
 
@@ -86,7 +93,8 @@ function quiz() {
   app.replaceChildren();
   const q = S.pool[S.i], a = S.ans[S.i], done = a != null && !S.mock, last = S.i === S.pool.length - 1;
   const head = el("div", "bar", null, [el("span", 0, `Question ${S.i + 1} of ${S.pool.length}`)]);
-  if (S.mock) { const t = el("span", "timer", fmt(S.left)); t.id = "t"; head.append(t); } else head.append(el("span", 0, q.cls ? `Class ${q.cls} \u00b7 ${q.subject}` : q.subject));
+  if (S.mock) { const t = el("span", "timer", fmt(S.left)); t.id = "t"; head.append(t); } else head.append(el("span", 0, [q.cls && `Class ${q.cls}`, q.subject, q.topic, q.year && `${q.exam || ""} ${q.year}`.trim()].filter(Boolean).join(" \u00b7 ")));
+  head.append(btn(store.bm[q.id] ? "\u2605 Saved" : "\u2606 Save", "star", () => { if (store.bm[q.id]) delete store.bm[q.id]; else store.bm[q.id] = 1; save(); quiz(); }));
   const box = el("div", "opts");
   q.opts.forEach(o => {
     const b = btn(o, "opt", () => choose(o), done);

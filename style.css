@@ -39,3 +39,7 @@ select { padding:6px 8px; border:1.5px solid var(--line); border-radius:6px; bac
 .rev p { margin:4px 0; }
 .bad { color:var(--bad); } .ok { color:var(--ok); }
 @media (max-width:520px) { #app { padding:20px 16px; } }
+.tabs { display:flex; border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; margin-top:18px; }
+.tab { flex:1; padding:10px; border:0; background:#fff; color:var(--accent); font-weight:600; }
+.tab.on { background:var(--accent); color:#fff; }
+.star { border:0; background:none; color:var(--accent); font-weight:600; padding:0; }
