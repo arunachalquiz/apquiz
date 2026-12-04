@@ -10,6 +10,11 @@
 </head>
 <body>
   <main id="app"></main>
+  <script>
+    window.onerror = function (m, f, l) {
+      document.getElementById("app").textContent = "Error: " + m + " (" + String(f).split("/").pop() + " line " + l + "). Check that questions.js and script.js are the new versions.";
+    };
+  </script>
   <script src="questions.js"></script>
   <script src="script.js"></script>
 </body>

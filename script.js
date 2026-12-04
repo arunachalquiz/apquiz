@@ -1,7 +1,7 @@
 const KEY = "apquiz.v1";
 let store = { subj: {}, miss: {} };
-try { Object.assign(store, JSON.parse(localStorage[KEY])); } catch {}
-const save = () => { try { localStorage[KEY] = JSON.stringify(store); } catch {} };
+try { Object.assign(store, JSON.parse(localStorage[KEY])); } catch (e) {}
+const save = () => { try { localStorage[KEY] = JSON.stringify(store); } catch (e) {} };
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h.toString(36); };
 const ids = new Set();
 const bank = QUESTIONS.map(([subject, q, answer, wrong, exp]) => ({ subject, q, answer, wrong, exp, id: hash(q) }))
@@ -57,7 +57,7 @@ function begin(pool, mock) {
 }
 
 function record(q, ok) {
-  const s = store.subj[q.subject] ??= { a: 0, c: 0 };
+  const s = store.subj[q.subject] || (store.subj[q.subject] = { a: 0, c: 0 });
   s.a++; if (ok) { s.c++; delete store.miss[q.id]; } else store.miss[q.id] = 1;
   save();
 }
@@ -99,7 +99,7 @@ function finish() {
   clearInterval(timer);
   let c = 0, w = 0, sk = 0; const by = {}, miss = [];
   S.pool.forEach((q, i) => {
-    const a = S.ans[i], b = by[q.subject] ??= { c: 0, n: 0 }; b.n++;
+    const a = S.ans[i], b = by[q.subject] || (by[q.subject] = { c: 0, n: 0 }); b.n++;
     if (a == null) { sk++; miss.push(i); } else if (a === q.answer) { c++; b.c++; } else { w++; miss.push(i); }
     if (S.mock && a != null) record(q, a === q.answer);
   });
