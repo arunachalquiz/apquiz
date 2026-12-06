@@ -66,6 +66,11 @@ function home() {
   app.append(hero, navBar());
   if (!pyq) filters.append(tabs);
   if (pyq && !base.length) app.append(el("p", "exp", "No past-year questions yet. Add a year to a question's tags in questions.js, for example { exam: \"APPSC\", year: 2024 }. APPSC also publishes question-cum-answer booklets on appsc.gov.in (see Materials)."));
+  if (pyq && !base.length) {
+    const main = el("div", "main", null, [...app.childNodes]);
+    app.replaceChildren(main);
+    return;
+  }
   chipRow("Exam (none selected means both)", ["UPSC", "APPSC"], examSel, x => x);
   if (src === "ncert") chipRow("Class (none selected means all)", classes, selC, c => "Class " + c);
   chipRow("Subjects (none selected means all)", subjects, sel, s => s);
@@ -123,7 +128,7 @@ function home() {
 
 function navBar() {
   const t = el("div", "tabs");
-  const home = btn("← Home", "tab nav-home" + (page === "practice" ? " on" : ""), () => { page = "practice"; route(); });
+  const home = btn("← Home", "tab nav-home", () => { page = "practice"; route(); });
   home.setAttribute("aria-label", "Return to Practice home");
   t.append(home);
   [["practice", "Practice"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
