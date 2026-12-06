@@ -257,7 +257,12 @@ function finish() {
   if (miss.length) app.append(el("h2", 0, "Review"));
   miss.forEach(i => {
     const q = S.pool[i], a = S.ans[i];
-    app.append(el("div", "rev", null, [el("p", 0, q.q), el("p", a == null ? "sub" : "bad", a == null ? "Skipped" : `Your answer: ${a}`), el("p", "ok", `Correct: ${q.answer}`), el("p", "sub", q.exp)]));
+    const review = [el("p", "review-question", q.q)];
+    if (a == null) review.push(el("p", "review-status review-skipped", "— SKIPPED"));
+    else review.push(el("p", "review-status review-wrong", `✕ YOUR ANSWER — INCORRECT: ${a}`));
+    review.push(el("p", "review-status review-right", `✓ CORRECT ANSWER: ${q.answer}`));
+    if (q.exp) review.push(el("p", "sub", q.exp));
+    app.append(el("div", "rev", null, review));
   });
 }
 
