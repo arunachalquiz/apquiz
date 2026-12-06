@@ -296,3 +296,32 @@ select {
   .practice-actions .btn { flex: 1 1 100%; }
   .mock-row { align-items: flex-start; }
 }
+
+
+/* Colour-blind accessible answer feedback: never rely on colour alone */
+.opt.right {
+  border: 3px double #176b45;
+  background: #f2faf5;
+  color: #123e2b;
+}
+.opt.wrong {
+  border: 2px dashed #8e2525;
+  background: #fff7f5;
+  color: #651b1b;
+}
+.opt.right::before { content: "✓ "; font-weight: 900; }
+.opt.wrong::before { content: "✕ "; font-weight: 900; }
+.answer-status {
+  display: block;
+  width: fit-content;
+  margin-top: 9px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: .72rem;
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: .035em;
+}
+.opt.right .answer-status { border-style: double; }
+.opt.wrong .answer-status { border-style: dashed; }
