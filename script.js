@@ -221,7 +221,29 @@ function renderPaper() {
   app.append(grid);
 }
 
-function finishPaper() {\n  if (!P || P.submitted) return;\n  clearInterval(timer); P.submitted = true;\n  let correct = 0, wrong = 0, skipped = 0;\n  APPSCCE_2024_QUESTIONS.forEach(q => {\n    const a = P.answers[q.n];\n    if (!a) skipped++; else if (a === q.answer) correct++; else wrong++;\n  });\n  const marks = correct * 2 - wrong * (2 / 3);\n  P.result = { correct, wrong, skipped, marks };\n  showPaperResult();\n}\n\nfunction showPaperResult() {\n  const { correct, wrong, skipped, marks } = P.result;\n  app.replaceChildren(el("h1", 0, P.mode === "exam" ? `${marks.toFixed(2)} / 200 marks` : `${correct} / 100 correct`));\n  app.append(el("p", "sub", `${correct} correct · ${wrong} wrong · ${skipped} unanswered`));\n  if (P.mode === "exam") app.append(el("p", "exp", `Official marking: ${correct} × 2 − ${wrong} × ⅔ = ${marks.toFixed(2)} marks.`));\n  app.append(el("div", "row", null, [\n    btn("Back to Paper", "btn", () => { P = null; paperHome(); }),\n    btn("Review Answers", "btn alt", () => reviewPaper())\n  ]));\n}
+function finishPaper() {
+  if (!P || P.submitted) return;
+  clearInterval(timer); P.submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  APPSCCE_2024_QUESTIONS.forEach(q => {
+    const a = P.answers[q.n];
+    if (!a) skipped++; else if (a === q.answer) correct++; else wrong++;
+  });
+  const marks = correct * 2 - wrong * (2 / 3);
+  P.result = { correct, wrong, skipped, marks };
+  showPaperResult();
+}
+
+function showPaperResult() {
+  const { correct, wrong, skipped, marks } = P.result;
+  app.replaceChildren(el("h1", 0, P.mode === "exam" ? `${marks.toFixed(2)} / 200 marks` : `${correct} / 100 correct`));
+  app.append(el("p", "sub", `${correct} correct · ${wrong} wrong · ${skipped} unanswered`));
+  if (P.mode === "exam") app.append(el("p", "exp", `Official marking: ${correct} × 2 − ${wrong} × ⅔ = ${marks.toFixed(2)} marks.`));
+  app.append(el("div", "row", null, [
+    btn("Back to Paper", "btn", () => { P = null; paperHome(); }),
+    btn("Review Answers", "btn alt", () => reviewPaper())
+  ]));
+}
 
 function reviewPaper() {
   if (!P) return;
