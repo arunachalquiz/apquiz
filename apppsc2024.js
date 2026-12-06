@@ -601,5 +601,606 @@ const APPSCCE_2024_QUESTIONS = [
       "French Constitution of 1958"
     ],
     "answer": "B"
+  },
+  {
+    "n": 51,
+    "subject": "Polity",
+    "q": "Who amongst the following argued that reordering of Hinduism wasn't possible without liberal principles?",
+    "options": [
+      "Swami Dayananda Saraswati",
+      "V. D. Savarkar",
+      "Swami Vivekananda",
+      "Mahatma Gandhi"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 52,
+    "subject": "Polity",
+    "q": "Which Article of the Directive Principles of the State Policy of the Constitution of India states that 'the citizens, men and women equally, have the right to an adequate means of livelihood.'?",
+    "options": [
+      "Article 38(1)",
+      "Article 39(a)",
+      "Article 41",
+      "Article 46"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 53,
+    "subject": "Polity",
+    "q": "Match the following: Schedule — Subject: (i) Schedule Tenth (ii) Schedule Ninth (iii) Schedule Eighth (iv) Schedule Seventh. Subjects: 1. Languages 2. Union, State and Concurrent Lists 3. Provisions regarding disqualification on ground of defection 4. Article 31(B). Select the correct code for (i), (ii), (iii), (iv).",
+    "options": [
+      "3, 4, 1, 2",
+      "4, 2, 1, 3",
+      "3, 2, 1, 4",
+      "3, 1, 2, 4"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 54,
+    "subject": "Economy",
+    "q": "Match the following: (i) Charan Singh (ii) P. C. Mahalanobis (iii) K. N. Raj (iv) Verghese Kurien. Subjects: 1. Industrialization 2. Land reforms 3. Farmers 4. Milk Cooperatives. Select the correct code for (i), (ii), (iii), (iv).",
+    "options": [
+      "1, 2, 3, 4",
+      "3, 1, 2, 4",
+      "3, 2, 1, 4",
+      "1, 2, 4, 3"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 55,
+    "subject": "Polity",
+    "q": "Which of the following Committees has recommended for the introduction of three-tier structure of PRI for the first time?",
+    "options": [
+      "Ashok Mehta Committee",
+      "Balwant Rai Mehta Committee",
+      "Gadgil Committee",
+      "L. M. Singhvi Committee"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 56,
+    "subject": "International Relations",
+    "q": "Which of the following country groups are there in G20?",
+    "options": [
+      "European Union and ASEAN",
+      "ASEAN and African Union",
+      "European Union and African Union",
+      "Euro Area and African Union"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 57,
+    "subject": "Economy",
+    "q": "Which of the following is the development financial institution which came into being in 1982 with the purpose of addressing concern on institutional credit to agriculture and rural areas?",
+    "options": [
+      "Grameen Bank",
+      "National Bank for Agriculture and Rural Development (NABARD)",
+      "National Cooperative Credit Union (NCCU)",
+      "Rural Finance Corporation"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 58,
+    "subject": "Economy",
+    "q": "Arrange the following events in a chronological order: (i) Introduction of Goods and Services Tax (ii) Nationalization of Banks (iii) New Economic Policy (iv) Second Five-Year Plan",
+    "options": [
+      "(iv), (i), (ii), (iii)",
+      "(ii), (iv), (iii), (i)",
+      "(i), (iv), (ii), (iii)",
+      "(iv), (ii), (iii), (i)"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 59,
+    "subject": "Economy",
+    "q": "Kisan Vikas Patra (KVP) is a deposit scheme in post offices which accepts a minimum amount of ____ in a year. The maximum amount which can be deposited is ____.",
+    "options": [
+      "₹1000, ₹10 lakh",
+      "₹1000, ₹5 lakh",
+      "₹10000, ₹10 lakh",
+      "₹1000, unlimited"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 60,
+    "subject": "Environment",
+    "q": "Which of the following are the main greenhouse gases?",
+    "options": [
+      "Oxygen, carbon dioxide, nitrogen",
+      "Carbon dioxide, methane, nitrous oxide",
+      "Carbon dioxide, oxygen, methane",
+      "Carbon dioxide, methane, nitrogen"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 61,
+    "subject": "Environment",
+    "q": "According to the recent data, the country which contributes the largest greenhouse emissions annually to the atmosphere, is",
+    "options": [
+      "India",
+      "China",
+      "USA",
+      "UK"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 62,
+    "subject": "Economy",
+    "q": "Which of the following organizations has played an important role in improving the payment settlement network in India and has also played an important role in the introduction of RuPay cards?",
+    "options": [
+      "National Securities Depositories Ltd.",
+      "UIDAI",
+      "National Payments Corporation of India",
+      "Central Securities Depositories Ltd."
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 63,
+    "subject": "Economy",
+    "q": "Which of the following statisticians is well known for his work associated with the Second Five-Year Plan?",
+    "options": [
+      "D. T. Lakdawala",
+      "Sukhamoy Chakraborty",
+      "P. C. Mahalanobis",
+      "P. R. Brahmananda"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 64,
+    "subject": "Economy",
+    "q": "UPI stands for",
+    "options": [
+      "United Payments of India",
+      "Unified Payments of India",
+      "Unified Payments Interface",
+      "Unified Payments on Internet"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 65,
+    "subject": "International Relations",
+    "q": "Along with India, which country initiated the International Solar Alliance in 2015?",
+    "options": [
+      "Denmark",
+      "Switzerland",
+      "France",
+      "Germany"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 66,
+    "subject": "Economy",
+    "q": "Which indicator is widely used to measure income inequality?",
+    "options": [
+      "Pearson's coefficient",
+      "Gini coefficient",
+      "Schwarz coefficient",
+      "None of the above"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 67,
+    "subject": "Economy",
+    "q": "According to the World Bank database, which among the following countries is categorised as a low middle income country?",
+    "options": [
+      "China",
+      "India",
+      "Brazil",
+      "Thailand"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 68,
+    "subject": "International Relations",
+    "q": "A UN Resolution in September 2015 adopted the 2030 Agenda for Sustainable Development adopting a plan of action for people, planet and prosperity anchored with Sustainable Development Goals.",
+    "options": [
+      "10",
+      "15",
+      "17",
+      "30"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 69,
+    "subject": "Economy",
+    "q": "According to the World Migration Report, the top three countries which receive the maximum amount in terms of remittances from abroad are",
+    "options": [
+      "China, Brazil and Mexico",
+      "India, China and Mexico",
+      "USA, India and China",
+      "India, China and USA"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 70,
+    "subject": "Environment",
+    "q": "Which of the following are the functions of an Ecosystem? (i) The flow of energy (ii) The biogeochemical cycling of nutrients (iii) Photosynthesis (iv) Transpiration",
+    "options": [
+      "(i) and (iv) only",
+      "(ii) and (iii) only",
+      "(i) and (ii) only",
+      "(iii) and (iv) only"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 71,
+    "subject": "Geography",
+    "q": "The features, aerial roots, salt tolerance and viviparous reproduction are common among which of the following types of forests?",
+    "options": [
+      "Thorny forests",
+      "Deciduous forests",
+      "Mangrove forests",
+      "Coniferous forests"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 72,
+    "subject": "Geography",
+    "q": "Which one of the following crops can be grown in the water parched areas?",
+    "options": [
+      "Sugarcane",
+      "Rice",
+      "Sorghum",
+      "Cotton"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 73,
+    "subject": "Geography",
+    "q": "Oxylophytes are a group of plants that can grow under",
+    "options": [
+      "saline soil conditions",
+      "acidic soil conditions",
+      "sand and gravel",
+      "marshy soil"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 74,
+    "subject": "Environment",
+    "q": "The most important strategy to conserve biodiversity along with the human life is",
+    "options": [
+      "Botanical Garden",
+      "Biosphere Reserve",
+      "National Park",
+      "Wildlife Sanctuary"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 75,
+    "subject": "Environment",
+    "q": "The State bird of Arunachal Pradesh is",
+    "options": [
+      "Buceros bicornis",
+      "Ithaginis cruentus",
+      "Asarcornis scutulata",
+      "Pavo cristatus"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 76,
+    "subject": "Environment",
+    "q": "The Nagoya Protocol, a supplementary Protocol to the Convention on Biodiversity adopted in 2010, is about",
+    "options": [
+      "fair and equitable sharing of benefits arising out of use of genetic resources",
+      "safe use and transport of the living modified organisms",
+      "trans-border movement of the endangered species",
+      "prohibitions against illegal trade of animal products"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 77,
+    "subject": "Geography",
+    "q": "Which one of the following States of India has no National Park?",
+    "options": [
+      "Kerala",
+      "Uttar Pradesh",
+      "Gujarat",
+      "Punjab"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 78,
+    "subject": "Environment",
+    "q": "The concept of Biodiversity Hotspot was given by",
+    "options": [
+      "Madhav Gadgil",
+      "Norman Myers",
+      "Jane Goodall",
+      "Salim Ali"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 79,
+    "subject": "Environment",
+    "q": "Based on the Global Warming Potential (GWP) index developed by the IPCC, which one of the following is the most potent greenhouse gas?",
+    "options": [
+      "Carbon dioxide",
+      "Methane",
+      "Nitrous oxide",
+      "Sulphur hexafluoride"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 80,
+    "subject": "Environment",
+    "q": "Mission LiFE, Lifestyle for Environment, was introduced by the Prime Minister of India Narendra Modi during which UNFCCC, COP meeting?",
+    "options": [
+      "COP-28, Dubai",
+      "COP-26, Glasgow",
+      "COP-27, Sharm-El-Sheikh",
+      "COP-21, Paris"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 81,
+    "subject": "History",
+    "q": "Which ruler of Assam, before the 4th century, was involved in the Mahabharata War?",
+    "options": [
+      "Narakasura",
+      "Bhagadatta",
+      "Bana",
+      "Mahiranga Danava"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 82,
+    "subject": "History",
+    "q": "The language of the Khasis belongs to the",
+    "options": [
+      "Tibeto-Burman",
+      "Aryan",
+      "Mon-Khmer (Austro-Asiatic)",
+      "Indo-European"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 83,
+    "subject": "History",
+    "q": "The myth of Jamadagni's son committing matricide is associated with which of the following places?",
+    "options": [
+      "Parshuram Kund",
+      "Malinithan",
+      "Paya Tameswari",
+      "Naksa Parbat"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 84,
+    "subject": "History",
+    "q": "The Khasi Rebellion in 1830 was led by",
+    "options": [
+      "Tirot Singh",
+      "Kiang Nongbah",
+      "Bar Manik",
+      "Raja Ram Singh"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 85,
+    "subject": "Culture",
+    "q": "The Achi Lhamo dance of Tawang is a creation of the Tibetan",
+    "options": [
+      "Tengur",
+      "Kangyur",
+      "Mahabharata",
+      "Ramayana"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 86,
+    "subject": "History",
+    "q": "The McMahon Line in 1914 was signed among Britain, China and",
+    "options": [
+      "Russia",
+      "France",
+      "Burma",
+      "Tibet"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 87,
+    "subject": "History",
+    "q": "What was the sequence of the annexation of the Naga Hills by the British?",
+    "options": [
+      "(i), (ii), (iii) and (iv)",
+      "(ii), (i), (iii) and (iv)",
+      "(ii), (iv), (iii) and (i)",
+      "(iv), (i), (ii) and (iii)"
+    ],
+    "answer": "D",
+    "notes": "The source lists (i) 1875, (ii) 1889, (iii) 1904, (iv) 1866; preserve the printed sequence and options."
+  },
+  {
+    "n": 88,
+    "subject": "History",
+    "q": "During World War II, in the 'South East Asian Frontier' of War, the last battle with the Japanese was",
+    "options": [
+      "the Battle of Imphal",
+      "the Fall of Singapore",
+      "the Fall of Burma",
+      "the Battle of Kohima"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 89,
+    "subject": "Science",
+    "q": "Which one of the following cells do not have the nucleus?",
+    "options": [
+      "Red blood corpuscles",
+      "Lymphocytes",
+      "Monocytes",
+      "White blood corpuscles"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 90,
+    "subject": "Science",
+    "q": "In which of the following organisms, nuclear membrane is absent?",
+    "options": [
+      "Amoeba",
+      "Paramecium",
+      "Escherichia coli",
+      "Yeast cells"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 91,
+    "subject": "Science",
+    "q": "The compound eye is present in which of the following organisms?",
+    "options": [
+      "Apple snail",
+      "Jellyfish",
+      "Turtle",
+      "Honey bee"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 92,
+    "subject": "Science",
+    "q": "Wings of butterflies, bats and birds are",
+    "options": [
+      "analogous",
+      "homologous",
+      "orthologous",
+      "paralogous"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 93,
+    "subject": "Science",
+    "q": "The series of lines present in the visible region of the hydrogen spectrum is",
+    "options": [
+      "Lyman",
+      "Balmer",
+      "Paschen",
+      "Brackett"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 94,
+    "subject": "Science",
+    "q": "Long form of the periodic table is based on the properties as a function of",
+    "options": [
+      "atomic size",
+      "atomic mass",
+      "atomic radius",
+      "atomic number"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 95,
+    "subject": "Science",
+    "q": "The electronic configuration ns²np⁵ belongs to",
+    "options": [
+      "alkali metals",
+      "lanthanides",
+      "chalcogens",
+      "halogens"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 96,
+    "subject": "Science",
+    "q": "In the reaction CH₃CHO → CH₃CH₂OH, LiAlH₄ is used as",
+    "options": [
+      "reducing agent",
+      "oxidizing agent",
+      "hydrating agent",
+      "dehydrating agent"
+    ],
+    "answer": "A"
+  },
+  {
+    "n": 97,
+    "subject": "Science",
+    "q": "If the velocity-time graph of an object in motion is a straight line inclined to the time axis, which of the following is correct?",
+    "options": [
+      "Velocity is uniform",
+      "Both velocity and acceleration are uniform",
+      "Acceleration is uniform",
+      "Neither velocity nor acceleration is uniform"
+    ],
+    "answer": "C"
+  },
+  {
+    "n": 98,
+    "subject": "Science",
+    "q": "Density of water is maximum at",
+    "options": [
+      "0 °C",
+      "4 °C",
+      "10 °C",
+      "6–8 °C"
+    ],
+    "answer": "B"
+  },
+  {
+    "n": 99,
+    "subject": "Science",
+    "q": "The change of solid directly to vapour at constant temperature is called",
+    "options": [
+      "regelation",
+      "condensation",
+      "vaporization",
+      "sublimation"
+    ],
+    "answer": "D"
+  },
+  {
+    "n": 100,
+    "subject": "Science",
+    "q": "The basic instrument employed to just detect the current is",
+    "options": [
+      "galvanometer",
+      "ammeter",
+      "wattmeter",
+      "voltmeter"
+    ],
+    "answer": "A"
   }
 ];
