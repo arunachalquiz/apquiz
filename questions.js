@@ -56,5 +56,5 @@ const QUESTIONS = [
   ["Polity", "In which year were the first general elections of independent India held?", "1951-52", ["1947", "1950", "1957"], "Held between October 1951 and February 1952.", {topic: "Elections", cls: 12}],
   ["Geography", "What is shifting cultivation called in north-east India?", "Jhum", ["Ladang", "Milpa", "Roca"], "Jhum is practised across the north-east, including Arunachal Pradesh.", {cls: 12}],
   ["Economy", "Which institution issues currency notes in India (other than the one-rupee note)?", "Reserve Bank of India", ["Ministry of Finance", "State Bank of India", "NITI Aayog"], "The one-rupee note is issued by the Ministry of Finance.", {cls: 12}]
-  ["Environment", "International Day for the preservation of ozone layer is observed on", "16th September", ["14th September", "26th September", "10th September"], "The International Day for the Preservation of the Ozone Layer is observed annually on 16 September.", {exam: "APPSC", year: 2024, topic: "Ozone layer"}],
+
 ];
