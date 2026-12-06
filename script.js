@@ -90,7 +90,7 @@ function home() {
     ]),
     el("div", "mock-row", null, [
       el("div", 0, null, [el("strong", 0, "Timed mock test"), el("span", "section-note", "72 seconds per question · choose a test length")]),
-      el("div", "mock-actions", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true)))])
+      el("div", "mock-actions", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true))))
     ]),
     msg
   ]);
