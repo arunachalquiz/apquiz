@@ -426,3 +426,22 @@ select {
   .paper-actions .btn { flex:1 1 100%; }
   .paper-grid { grid-template-columns:repeat(5,minmax(30px,1fr)); }
 }
+
+/* APSSB preparation section */
+.apssb-hero { padding: 26px; margin-bottom: 18px; border: 1px solid #dce5f0; border-radius: 15px; background: linear-gradient(115deg,#fff 0%,#f2f7ff 100%); box-shadow: var(--shadow); }
+.apssb-kicker { margin-bottom: 8px; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
+.apssb-hero h1 { margin-bottom: 8px; }
+.apssb-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.apssb-stat { display: flex; flex-direction: column; gap: 3px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.apssb-stat strong { color: var(--accent-dark); font-size: 1.5rem; line-height: 1.2; }
+.apssb-stat span { color: var(--mute); font-size: .78rem; font-weight: 700; }
+.apssb-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.apssb-card { min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: var(--shadow); }
+.apssb-card h2 { margin: 12px 0 7px; font-size: 1rem; }
+.apssb-card .sub { min-height: 48px; }
+.apssb-tag { display: inline-block; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-size: .72rem; font-weight: 800; }
+.apssb-status { display: inline-block; margin-top: 14px; color: var(--mute); font-size: .78rem; font-weight: 700; }
+.apssb-source { margin-top: 18px; padding: 20px; border: 1px dashed #aebed2; border-radius: 13px; background: #f9fbfe; }
+.apssb-source h2 { margin-top: 0; }
+.apssb-note { margin: 14px 0 0; color: #43536b; font-size: .86rem; }
+@media (max-width: 600px) { .apssb-stats { gap: 8px; } .apssb-stat { padding: 12px 9px; } .apssb-stat strong { font-size: 1.25rem; } .apssb-stat span { font-size: .68rem; } .apssb-grid { grid-template-columns: 1fr; } .apssb-card .sub { min-height: 0; } }
