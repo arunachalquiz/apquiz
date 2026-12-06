@@ -230,6 +230,7 @@ function quiz() {
   if (done && q.exp) app.append(el("p", "exp", q.exp));
   const nav = el("div", "row");
   if (S.mock) nav.append(btn("Previous", "btn alt", () => go(-1), S.i === 0), btn("Clear", "btn alt", () => { delete S.ans[S.i]; quiz(); }, a == null));
+  if (!S.mock && a == null) nav.append(btn("Skip question", "btn alt", () => go(1)));
   nav.append(btn(last ? (S.mock ? "Submit" : "See result") : "Next", "btn", () => go(1), !S.mock && !done), btn("Quit", "btn alt", () => confirm("Quit this test?") && home()));
   app.append(nav);
   if (S.mock) {
