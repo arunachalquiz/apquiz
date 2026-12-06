@@ -123,6 +123,9 @@ function home() {
 
 function navBar() {
   const t = el("div", "tabs");
+  const home = btn("← Home", "tab nav-home" + (page === "practice" ? " on" : ""), () => { page = "practice"; route(); });
+  home.setAttribute("aria-label", "Return to Practice home");
+  t.append(home);
   [["practice", "Practice"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
   return t;
 }
