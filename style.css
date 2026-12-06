@@ -325,3 +325,32 @@ select {
 }
 .opt.right .answer-status { border-style: double; }
 .opt.wrong .answer-status { border-style: dashed; }
+
+
+/* Red-green colour vision accessibility: use blue vs amber, labels and patterns */
+.opt.right {
+  border: 3px double #174a78;
+  background: #eef5fb;
+  color: #123653;
+}
+.opt.wrong {
+  border: 2px dashed #925000;
+  background: #fff6e8;
+  color: #613900;
+}
+.opt.right::before { content: "✓ "; font-weight: 900; }
+.opt.wrong::before { content: "✕ "; font-weight: 900; }
+.answer-status {
+  display: block;
+  width: fit-content;
+  margin-top: 9px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: .72rem;
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: .035em;
+}
+.opt.right .answer-status { border-style: double; }
+.opt.wrong .answer-status { border-style: dashed; }
