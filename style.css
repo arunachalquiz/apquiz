@@ -383,3 +383,15 @@ select {
   background: #f1f3f5;
   color: #344054;
 }
+
+
+/* Layout guard: keep the portal and main content stretched across available width */
+#app { width: 100%; max-width: 1440px; }
+.layout { width: 100%; grid-template-columns: 250px minmax(0, 1fr); }
+.main { width: 100%; min-width: 0; }
+.portal-header, .main > .tabs, .filter-panel, .practice-panel, .progress-panel { width: 100%; }
+.tabs { width: 100%; }
+@media (max-width: 900px) {
+  .layout { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .main { width: 100%; }
+}
