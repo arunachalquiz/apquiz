@@ -44,3 +44,4 @@ select { padding:6px 8px; border:1.5px solid var(--line); border-radius:6px; bac
 .tab.on { background:var(--accent); color:#fff; }
 .star { border:0; background:none; color:var(--accent); font-weight:600; padding:0; }
 @media (min-width:900px) { html { font-size:18px; } .opts { grid-template-columns:1fr 1fr; } .q { font-size:1.6rem; } }
+.link { display:block; padding:8px 0 2px; color:var(--accent); font-weight:600; }

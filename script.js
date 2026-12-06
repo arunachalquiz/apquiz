@@ -1,5 +1,5 @@
 const KEY = "apquiz.v1";
-let store = { subj: {}, miss: {}, bm: {} };
+let store = { subj: {}, miss: {}, bm: {}, syl: {} };
 try { Object.assign(store, JSON.parse(localStorage[KEY])); } catch (e) {}
 const save = () => { try { localStorage[KEY] = JSON.stringify(store); } catch (e) {} };
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h.toString(36); };
@@ -17,11 +17,12 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const btn = (text, cls, fn, off) => { const b = el("button", cls, text); b.onclick = fn; b.disabled = !!off; return b; };
 
-let sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
+let page = "practice", sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
 
 function home() {
   clearInterval(timer); S = null; app.replaceChildren();
-  const inSrc = q => cfg.src === "all" || (cfg.src === "ncert" ? q.cls : !q.cls);
+  const pyq = page === "pyq", src = pyq ? "pyq" : cfg.src;
+  const inSrc = q => pyq ? q.year : src === "all" || (src === "ncert" ? q.cls : !q.cls);
   const uniq = a => [...new Set(a.filter(x => x != null))];
   const keep = (set, items) => [...set].forEach(x => items.includes(x) || set.delete(x));
   const base = bank.filter(inSrc), all = uniq(bank.map(q => q.subject)), subjects = uniq(base.map(q => q.subject));
@@ -29,7 +30,7 @@ function home() {
   const topics = sel.size ? uniq(base.filter(q => sel.has(q.subject)).map(q => q.topic)) : [];
   const classes = uniq(base.map(q => q.cls)).sort((a, b) => a - b), years = uniq(base.map(q => q.year)).sort((a, b) => b - a);
   keep(topicSel, topics); keep(selC, classes); keep(yearSel, years);
-  const pass = q => inSrc(q) && (!examSel.size || !q.exam || examSel.has(q.exam)) && (!sel.size || sel.has(q.subject)) && (!topicSel.size || topicSel.has(q.topic)) && (cfg.src !== "ncert" || !selC.size || selC.has(q.cls)) && (!yearSel.size || yearSel.has(q.year));
+  const pass = q => inSrc(q) && (!examSel.size || !q.exam || examSel.has(q.exam)) && (!sel.size || sel.has(q.subject)) && (!topicSel.size || topicSel.has(q.topic)) && (src !== "ncert" || !selC.size || selC.has(q.cls)) && (!yearSel.size || yearSel.has(q.year));
   const pool = bank.filter(pass);
   const chipRow = (title, items, set, f) => {
     const d = el("div", "chips");
@@ -44,9 +45,11 @@ function home() {
   };
   const tabs = el("div", "tabs");
   [["all", "All"], ["ncert", "NCERT"], ["other", "Exam GK"]].forEach(([k, t]) => { const b = el("button", "tab" + (cfg.src === k ? " on" : ""), t); b.onclick = () => { cfg.src = k; home(); }; tabs.append(b); });
-  app.append(el("h1", 0, "Arunachal MCQ practice"), el("p", "sub", `${bank.length} questions saved`), tabs);
+  app.append(el("h1", 0, "Arunachal MCQ practice"), el("p", "sub", `${bank.length} questions saved`), navBar());
+  if (!pyq) app.append(tabs);
+  if (pyq && !base.length) app.append(el("p", "exp", "No past-year questions yet. Add a year to a question's tags in questions.js, for example { exam: \"APPSC\", year: 2024 }. APPSC also publishes question-cum-answer booklets on appsc.gov.in (see Materials)."));
   chipRow("Exam (none selected means both)", ["UPSC", "APPSC"], examSel, x => x);
-  if (cfg.src === "ncert") chipRow("Class (none selected means all)", classes, selC, c => "Class " + c);
+  if (src === "ncert") chipRow("Class (none selected means all)", classes, selC, c => "Class " + c);
   chipRow("Subjects (none selected means all)", subjects, sel, s => s);
   if (topics.length) chipRow("Topics", topics, topicSel, t => t);
   if (years.length) chipRow("Past-year questions", years, yearSel, y => y);
@@ -66,6 +69,43 @@ function home() {
       el("div", "row", null, [btn("Reset progress", "btn alt", () => { if (confirm("Clear accuracy and mistakes? Saved questions are kept.")) { store.subj = {}; store.miss = {}; save(); home(); } })]));
   }
 }
+
+function navBar() {
+  const t = el("div", "tabs");
+  [["practice", "Practice"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
+  return t;
+}
+
+function syllabus() {
+  clearInterval(timer);
+  app.replaceChildren(el("h1", 0, "Syllabus"), el("p", "sub", "Tick topics as you finish them. Progress is saved in this browser."), navBar());
+  const subjects = new Set(bank.map(q => q.subject));
+  SYLLABUS.forEach(sec => {
+    const keyOf = t => `${sec.exam}|${sec.paper}|${t}`;
+    const h = el("h2"), upd = () => { h.textContent = `${sec.exam} \u00b7 ${sec.paper} (${sec.items.filter(([, t]) => store.syl[keyOf(t)]).length}/${sec.items.length} done)`; };
+    upd(); app.append(h);
+    if (sec.note) app.append(el("p", "exp", sec.note));
+    sec.items.forEach(([subj, t]) => {
+      const cb = el("input"); cb.type = "checkbox"; cb.checked = !!store.syl[keyOf(t)];
+      cb.onchange = () => { if (cb.checked) store.syl[keyOf(t)] = 1; else delete store.syl[keyOf(t)]; save(); upd(); };
+      const kids = subjects.has(subj) ? [btn("Practice", "chip", () => { page = "practice"; cfg.src = "all"; sel = new Set([subj]); route(); }), cb] : [cb];
+      app.append(el("label", 0, t, kids));
+    });
+  });
+}
+
+function materials() {
+  clearInterval(timer);
+  app.replaceChildren(el("h1", 0, "Study materials"), el("p", "sub", "Add your own links in materials.js."), navBar());
+  const groups = {};
+  MATERIALS.forEach(m => (groups[m[0]] = groups[m[0]] || []).push(m));
+  Object.entries(groups).forEach(([g, list]) => {
+    app.append(el("h2", 0, g));
+    list.forEach(([, title, url, note]) => { const a = el("a", "link", title); a.href = url; a.target = "_blank"; a.rel = "noopener"; app.append(a); if (note) app.append(el("p", "sub", note)); });
+  });
+}
+
+const route = () => ({ practice: home, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
@@ -137,4 +177,4 @@ function finish() {
   });
 }
 
-home();
+route();
