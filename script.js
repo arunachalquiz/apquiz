@@ -271,8 +271,21 @@ function navBar() {
   const home = btn("← Home", "tab nav-home", () => { page = "practice"; route(); });
   home.setAttribute("aria-label", "Return to Practice home");
   t.append(home);
-  [["practice", "Practice"], ["paper", "2024 Paper I"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
+  [["practice", "Practice"], ["paper", "2024 Paper I"], ["apssb", "APSSB"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
   return t;
+}
+
+function apssb() {
+  clearInterval(timer);
+  app.replaceChildren(
+    el("h1", 0, "APSSB"),
+    el("p", "sub", "Arunachal Pradesh Staff Selection Board"),
+    navBar(),
+    el("section", "practice-panel", null, [
+      el("h2", 0, "APSSB question bank"),
+      el("p", "sub", "This section is reserved for APSSB previous-year papers and practice questions. Exam-wise content will be added later.")
+    ])
+  );
 }
 
 function syllabus() {
@@ -304,7 +317,7 @@ function materials() {
   });
 }
 
-const route = () => ({ practice: home, paper: paperHome, pyq: home, syllabus, materials })[page]();
+const route = () => ({ practice: home, paper: paperHome, apssb, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
