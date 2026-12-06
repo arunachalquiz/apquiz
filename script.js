@@ -11,7 +11,11 @@ const bank = QUESTIONS.map(([subject, q, answer, wrong, exp, t]) => ({ subject, 
     return ok;
   });
 
-if (APPSCCE_2024_QUESTIONS.length !== 100 || APPSCCE_2024_QUESTIONS.some(q => APPSCCE_2024_SET_A_KEY[q.n] !== q.answer)) {\n  console.error("APPSCCE 2024 paper data does not match the official Set A answer key.");\n}\n\nconst app = document.getElementById("app");
+if (APPSCCE_2024_QUESTIONS.length !== 100 || APPSCCE_2024_QUESTIONS.some(q => APPSCCE_2024_SET_A_KEY[q.n] !== q.answer)) {
+  console.error("APPSCCE 2024 paper data does not match the official Set A answer key.");
+}
+
+const app = document.getElementById("app");
 const el = (t, c, x, kids = []) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; e.append(...kids); return e; };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
