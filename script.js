@@ -17,7 +17,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const btn = (text, cls, fn, off) => { const b = el("button", cls, text); b.onclick = fn; b.disabled = !!off; return b; };
 
-let page = "practice", sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
+let page = "practice", openSubj = new Set(), sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
 
 function home() {
   clearInterval(timer); S = null; app.replaceChildren();
@@ -68,6 +68,19 @@ function home() {
     app.append(el("h2", 0, "Your accuracy by subject"), el("table", "stats", null, [el("tr", 0, null, [el("th", 0, "Subject"), el("th", 0, "Attempted"), el("th", 0, "Correct")]), ...rows]),
       el("div", "row", null, [btn("Reset progress", "btn alt", () => { if (confirm("Clear accuracy and mistakes? Saved questions are kept.")) { store.subj = {}; store.miss = {}; save(); home(); } })]));
   }
+  const side = el("div", "side", null, [el("h2", 0, "Browse by topic")]);
+  subjects.forEach(s => {
+    const qs = base.filter(q => q.subject === s), tp = uniq(qs.map(q => q.topic)), isOpen = openSubj.has(s);
+    side.append(btn(`${isOpen ? "\u2212" : "+"} ${s} (${qs.length})`, "subj", () => { if (isOpen) openSubj.delete(s); else openSubj.add(s); home(); }));
+    if (!isOpen) return;
+    const go = (label, list) => side.append(btn(`${label} (${list.length})`, "topic", () => begin(shuffle(list), false)));
+    go("All " + s, qs);
+    tp.forEach(t => go(t, qs.filter(q => q.topic === t)));
+    const un = qs.filter(q => !q.topic);
+    if (tp.length && un.length) go("General", un);
+  });
+  const main = el("div", "main", null, [...app.childNodes]);
+  app.replaceChildren(el("div", "layout", null, subjects.length ? [side, main] : [main]));
 }
 
 function navBar() {
@@ -101,7 +114,7 @@ function materials() {
   MATERIALS.forEach(m => (groups[m[0]] = groups[m[0]] || []).push(m));
   Object.entries(groups).forEach(([g, list]) => {
     app.append(el("h2", 0, g));
-    list.forEach(([, title, url, note]) => { const a = el("a", "link", title); a.href = url; a.target = "_blank"; a.rel = "noopener"; app.append(a); if (note) app.append(el("p", "sub", note)); });
+    list.forEach(([, title, url, note]) => { const local = !/^https?:/.test(url), a = el("a", "link", local ? `${title} (PDF, download)` : title); a.href = url; if (local) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; } app.append(a); if (note) app.append(el("p", "sub", note)); });
   });
 }
 
@@ -109,7 +122,7 @@ const route = () => ({ practice: home, pyq: home, syllabus, materials })[page]()
 
 function begin(pool, mock) {
   if (!pool.length) return;
-  S = { pool: pool.map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) })), i: 0, ans: {}, mock, left: Math.ceil(pool.length * 72) };
+  S = { pool: pool.map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) })), i: 0, ans: {}, rev: {}, mock, left: Math.ceil(pool.length * 72) };
   clearInterval(timer);
   if (mock) timer = setInterval(() => { S.left--; const t = document.getElementById("t"); if (t) t.textContent = fmt(S.left); if (S.left <= 0) finish(); }, 1000);
   quiz();
@@ -129,9 +142,26 @@ function choose(o) {
 
 function go(d) { const n = S.i + d; if (n < 0) return; if (n >= S.pool.length) return finish(); S.i = n; quiz(); }
 
+function reveal(withExp) {
+  const q = S.pool[S.i];
+  if (S.ans[S.i] == null && !S.rev[S.i]) { S.rev[S.i] = 1; store.miss[q.id] = 1; save(); }
+  quiz();
+  if (withExp) drawer(q);
+}
+
+function drawer(q) {
+  const esc = e => { if (e.key === "Escape") close(); };
+  const close = () => { ov.remove(); document.removeEventListener("keydown", esc); };
+  const panel = el("div", "panel", null, [el("h2", 0, "Explanation"), el("p", "ans", `Answer: ${q.answer}`), el("p", 0, q.exp || "No explanation added yet."), btn("Close", "btn alt", close)]);
+  const ov = el("div", "overlay", null, [panel]);
+  ov.onclick = e => { if (e.target === ov) close(); };
+  document.addEventListener("keydown", esc);
+  document.body.append(ov);
+}
+
 function quiz() {
   app.replaceChildren();
-  const q = S.pool[S.i], a = S.ans[S.i], done = a != null && !S.mock, last = S.i === S.pool.length - 1;
+  const q = S.pool[S.i], a = S.ans[S.i], done = !S.mock && (a != null || !!S.rev[S.i]), last = S.i === S.pool.length - 1;
   const head = el("div", "bar", null, [el("span", 0, `Question ${S.i + 1} of ${S.pool.length}`)]);
   if (S.mock) { const t = el("span", "timer", fmt(S.left)); t.id = "t"; head.append(t); } else head.append(el("span", 0, [q.cls && `Class ${q.cls}`, q.subject, q.topic, q.year && `${q.exam || ""} ${q.year}`.trim()].filter(Boolean).join(" \u00b7 ")));
   head.append(btn(store.bm[q.id] ? "\u2605 Saved" : "\u2606 Save", "star", () => { if (store.bm[q.id]) delete store.bm[q.id]; else store.bm[q.id] = 1; save(); quiz(); }));
@@ -143,10 +173,14 @@ function quiz() {
     box.append(b);
   });
   app.append(head, el("p", "q", q.q), box);
+  if (!S.mock) app.append(el("div", "row", null, [
+    btn("View answer", "btn alt", () => reveal(false), done),
+    btn("View explanation", "btn alt", () => reveal(true)),
+    btn("Search Google", "btn alt", () => window.open("https://www.google.com/search?q=" + encodeURIComponent(q.q), "_blank", "noopener"))]));
   if (done && q.exp) app.append(el("p", "exp", q.exp));
   const nav = el("div", "row");
   if (S.mock) nav.append(btn("Previous", "btn alt", () => go(-1), S.i === 0), btn("Clear", "btn alt", () => { delete S.ans[S.i]; quiz(); }, a == null));
-  nav.append(btn(last ? (S.mock ? "Submit" : "See result") : "Next", "btn", () => go(1), !S.mock && a == null), btn("Quit", "btn alt", () => confirm("Quit this test?") && home()));
+  nav.append(btn(last ? (S.mock ? "Submit" : "See result") : "Next", "btn", () => go(1), !S.mock && !done), btn("Quit", "btn alt", () => confirm("Quit this test?") && home()));
   app.append(nav);
   if (S.mock) {
     const g = el("div", "grid");

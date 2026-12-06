@@ -7,11 +7,11 @@
 // Write the correct answer as text. Options are shuffled automatically, so you never count indexes.
 // Run `node check.js` after editing to catch mistakes.
 const QUESTIONS = [
-  ["Polity", "On which date did the Constituent Assembly adopt the Constitution of India?", "26 November 1949", ["15 August 1947", "26 January 1950", "9 December 1946"], "Adopted on 26 November 1949; it came into force on 26 January 1950."],
-  ["Polity", "Which Article protects life and personal liberty?", "Article 21", ["Article 14", "Article 19", "Article 32"], "Article 21 guarantees protection of life and personal liberty."],
-  ["Polity", "Which Article abolishes untouchability?", "Article 17", ["Article 15", "Article 16", "Article 18"], "Article 17 abolishes untouchability and forbids its practice in any form."],
-  ["Polity", "Fundamental Duties were added to the Constitution by which Amendment?", "42nd Amendment", ["44th Amendment", "73rd Amendment", "86th Amendment"], "Added in 1976 as Article 51A (Part IVA) on the Swaran Singh Committee's recommendation."],
-  ["Polity", "Which Amendment gave Panchayati Raj institutions constitutional status?", "73rd Amendment", ["42nd Amendment", "44th Amendment", "74th Amendment"], "The 73rd Amendment (1992) covers Panchayats; the 74th covers urban local bodies."],
+  ["Polity", "On which date did the Constituent Assembly adopt the Constitution of India?", "26 November 1949", ["15 August 1947", "26 January 1950", "9 December 1946"], "Adopted on 26 November 1949; it came into force on 26 January 1950.", {topic: "Historical Evolution and Features"}],
+  ["Polity", "Which Article protects life and personal liberty?", "Article 21", ["Article 14", "Article 19", "Article 32"], "Article 21 guarantees protection of life and personal liberty.", {topic: "Fundamental Rights"}],
+  ["Polity", "Which Article abolishes untouchability?", "Article 17", ["Article 15", "Article 16", "Article 18"], "Article 17 abolishes untouchability and forbids its practice in any form.", {topic: "Fundamental Rights"}],
+  ["Polity", "Fundamental Duties were added to the Constitution by which Amendment?", "42nd Amendment", ["44th Amendment", "73rd Amendment", "86th Amendment"], "Added in 1976 as Article 51A (Part IVA) on the Swaran Singh Committee's recommendation.", {topic: "Fundamental Duties"}],
+  ["Polity", "Which Amendment gave Panchayati Raj institutions constitutional status?", "73rd Amendment", ["42nd Amendment", "44th Amendment", "74th Amendment"], "The 73rd Amendment (1992) covers Panchayats; the 74th covers urban local bodies.", {topic: "Local Government"}],
   ["History", "The Battle of Plassey was fought in which year?", "1757", ["1764", "1857", "1717"], "Robert Clive defeated Siraj-ud-Daulah at Plassey in 1757.", {topic: "Modern"}],
   ["History", "In which year was the Quit India Movement launched?", "1942", ["1920", "1930", "1946"], "Gandhi gave the call 'Do or Die' in August 1942.", {topic: "Modern"}],
   ["History", "Who founded the Maurya Empire?", "Chandragupta Maurya", ["Ashoka", "Bindusara", "Harshavardhana"], "Chandragupta founded it around 321 BCE with help from Chanakya.", {topic: "Ancient"}],
@@ -49,11 +49,11 @@ const QUESTIONS = [
   ["Economy", "Which sector includes agriculture, dairy and fishing?", "Primary sector", ["Secondary sector", "Tertiary sector", "Quaternary sector"], "The primary sector uses natural resources directly.", {cls: 10}],
   ["Science", "Which gas turns lime water milky?", "Carbon dioxide", ["Oxygen", "Hydrogen", "Nitrogen"], "CO2 reacts with lime water to form calcium carbonate.", {cls: 10}],
   ["Geography", "In which layer of the atmosphere is the ozone layer found?", "Stratosphere", ["Troposphere", "Mesosphere", "Thermosphere"], "The ozone layer sits in the stratosphere and absorbs ultraviolet rays.", {cls: 11}],
-  ["Polity", "Who was the Chairman of the Drafting Committee of the Constituent Assembly?", "Dr B.R. Ambedkar", ["Dr Rajendra Prasad", "Jawaharlal Nehru", "Sardar Patel"], "Dr Rajendra Prasad was the President of the Assembly.", {cls: 11}],
+  ["Polity", "Who was the Chairman of the Drafting Committee of the Constituent Assembly?", "Dr B.R. Ambedkar", ["Dr Rajendra Prasad", "Jawaharlal Nehru", "Sardar Patel"], "Dr Rajendra Prasad was the President of the Assembly.", {topic: "Historical Evolution and Features", cls: 11}],
   ["Economy", "In which year were the major economic reforms (LPG) introduced in India?", "1991", ["1980", "1985", "1997"], "The 1991 reforms liberalised, privatised and globalised the economy.", {cls: 11}],
   ["History", "Which script is associated with ancient Mesopotamia?", "Cuneiform", ["Hieroglyphics", "Brahmi", "Kharosthi"], "Cuneiform was written with wedge-shaped marks on clay tablets.", {cls: 11, topic: "World"}],
   ["History", "Which Harappan site is known for its dockyard?", "Lothal", ["Kalibangan", "Banawali", "Rakhigarhi"], "Lothal in Gujarat had a dockyard.", {cls: 12, topic: "Ancient"}],
-  ["Polity", "In which year were the first general elections of independent India held?", "1951-52", ["1947", "1950", "1957"], "Held between October 1951 and February 1952.", {cls: 12}],
+  ["Polity", "In which year were the first general elections of independent India held?", "1951-52", ["1947", "1950", "1957"], "Held between October 1951 and February 1952.", {topic: "Elections", cls: 12}],
   ["Geography", "What is shifting cultivation called in north-east India?", "Jhum", ["Ladang", "Milpa", "Roca"], "Jhum is practised across the north-east, including Arunachal Pradesh.", {cls: 12}],
   ["Economy", "Which institution issues currency notes in India (other than the one-rupee note)?", "Reserve Bank of India", ["Ministry of Finance", "State Bank of India", "NITI Aayog"], "The one-rupee note is issued by the Ministry of Finance.", {cls: 12}]
 ];

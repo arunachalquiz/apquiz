@@ -45,3 +45,13 @@ select { padding:6px 8px; border:1.5px solid var(--line); border-radius:6px; bac
 .star { border:0; background:none; color:var(--accent); font-weight:600; padding:0; }
 @media (min-width:900px) { html { font-size:18px; } .opts { grid-template-columns:1fr 1fr; } .q { font-size:1.6rem; } }
 .link { display:block; padding:8px 0 2px; color:var(--accent); font-weight:600; }
+.layout { display:grid; gap:28px; }
+@media (min-width:900px) { .layout { grid-template-columns:270px 1fr; } .side { border-right:1px solid var(--line); padding-right:18px; } }
+.side h2 { margin-top:18px; }
+.subj, .topic { display:block; width:100%; text-align:left; border:0; background:none; }
+.subj { padding:9px 4px; font-weight:600; color:var(--ink); }
+.topic { padding:6px 4px 6px 22px; color:var(--accent); }
+.subj:hover, .topic:hover { background:#f1f4f6; }
+.overlay { position:fixed; inset:0; background:rgba(15,25,35,.4); display:flex; justify-content:flex-end; z-index:10; }
+.panel { background:#fff; width:min(420px,92vw); height:100%; padding:24px; overflow:auto; }
+.panel .ans { font-weight:700; color:var(--ok); }
