@@ -276,16 +276,45 @@ function navBar() {
 }
 
 function apssb() {
-  clearInterval(timer);
+  clearInterval(timer); S = null; P = null;
   app.replaceChildren(
-    el("h1", 0, "APSSB"),
-    el("p", "sub", "Arunachal Pradesh Staff Selection Board"),
-    navBar(),
-    el("section", "practice-panel", null, [
-      el("h2", 0, "APSSB question bank"),
-      el("p", "sub", "This section is reserved for APSSB previous-year papers and practice questions. Exam-wise content will be added later.")
-    ])
+    el("header", "apssb-hero", null, [
+      el("div", "apssb-kicker", "ARUNACHAL PRADESH STAFF SELECTION BOARD"),
+      el("h1", 0, "APSSB Preparation"),
+      el("p", "sub", "A dedicated space for APSSB previous-year papers, topic-wise practice and mock examinations.")
+    ]),
+    navBar()
   );
+
+  const stats = el("div", "apssb-stats", null, [
+    el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Papers added")]),
+    el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Questions available")]),
+    el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Mock tests ready")])
+  ]);
+  app.append(stats);
+
+  const sections = [
+    ["Previous-year papers", "Attempt complete APSSB papers year by year, with answer review and score calculation.", "Paper library"],
+    ["Topic-wise practice", "Practise questions by subject and topic, with instant feedback and explanations.", "Question bank"],
+    ["Mock examinations", "Take timed tests, move between questions, submit and review your performance.", "Mock tests"],
+    ["Study materials", "Keep official notifications, syllabi and reference PDFs together in one place.", "Materials"]
+  ];
+  const grid = el("div", "apssb-grid");
+  sections.forEach(([title, desc, tag]) => {
+    grid.append(el("section", "apssb-card", null, [
+      el("span", "apssb-tag", tag),
+      el("h2", 0, title),
+      el("p", "sub", desc),
+      el("span", "apssb-status", "Ready for source content")
+    ]));
+  });
+  app.append(grid);
+
+  app.append(el("section", "apssb-source", null, [
+    el("h2", 0, "Add official APSSB content"),
+    el("p", "sub", "The APSSB workspace is set up, but no APSSB question papers, verified answer keys or study files have been added yet. Upload the official paper PDFs and answer keys to populate the practice and mock-test sections."),
+    el("p", "apssb-note", "Source-first workflow: question wording and options will be preserved from the uploaded papers; answer keys will be checked separately. No sample or invented questions are included.")
+  ]));
 }
 
 function syllabus() {
