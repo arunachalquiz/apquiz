@@ -17,6 +17,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const btn = (text, cls, fn, off) => { const b = el("button", cls, text); b.onclick = fn; b.disabled = !!off; return b; };
 
+let P = null;
 let page = "practice", openSubj = new Set(), sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
 
 function home() {
@@ -64,6 +65,7 @@ function home() {
     el("div", "portal-count", null, [el("strong", 0, String(bank.length)), el("span", 0, "QUESTIONS IN BANK")])
   ]);
   app.append(hero, navBar());
+  if (!pyq) app.append(paperCard());
   if (!pyq) filters.append(tabs);
   if (pyq && !base.length) app.append(el("p", "exp", "No past-year questions yet. Add a year to a question's tags in questions.js, for example { exam: \"APPSC\", year: 2024 }. APPSC also publishes question-cum-answer booklets on appsc.gov.in (see Materials)."));
   if (pyq && !base.length) {
@@ -126,12 +128,141 @@ function home() {
   app.replaceChildren(el("div", "layout", null, subjects.length ? [side, main] : [main]));
 }
 
+
+function paperCard() {
+  const card = el("section", "paper-card");
+  card.append(el("div", "section-heading", null, [
+    el("div", 0, "APPSCCE PRELIMS 2024 · PAPER I (GENERAL STUDIES)"),
+    el("p", "section-note", "100 questions · 200 marks · 2 hours · Official final Set A answer key")
+  ]));
+  const actions = el("div", "paper-actions");
+  const download = el("a", "btn alt", "Download PDF");
+  download.href = APPSCCE_2024_PAPER_META.officialPdf;
+  download.target = "_blank"; download.rel = "noopener";
+  actions.append(download, btn("Start Practice", "btn", () => { page = "paper"; paperHome(); }));
+  card.append(actions);
+  return card;
+}
+
+function paperHome() {
+  clearInterval(timer); S = null; P = null;
+  app.replaceChildren(el("h1", 0, APPSCCE_2024_PAPER_META.title), el("p", "sub", "Official booklet transcription · Set A"), navBar());
+  const card = el("section", "practice-panel");
+  card.append(el("h2", 0, "Practice Mode"), el("p", "sub", "Recommended default. Work at your own pace, get instant correctness feedback, change answers, and move freely between all 100 questions."));
+  card.append(el("div", "paper-actions", null, [
+    btn("Start Practice", "btn", () => startPaper("practice")),
+    btn("Download PDF", "btn alt", () => window.open(APPSCCE_2024_PAPER_META.officialPdf, "_blank", "noopener"))
+  ]));
+  card.append(el("h2", 0, "Optional Exam Mode"), el("p", "sub", "Full 2-hour simulation. Navigate and review freely; answers and score are revealed only after submission or when time expires."));
+  card.append(el("div", "paper-actions", null, [
+    btn("Start 2-hour Exam", "btn alt", () => startPaper("exam"))
+  ]));
+  card.append(el("p", "exp", "Official marking: +2 for each correct answer, −⅔ for each wrong answer, and 0 for an unanswered question. Detailed supplementary explanations are still being prepared; the official Set A answer key is used for correctness."));
+  app.append(card);
+}
+
+function startPaper(mode) {
+  clearInterval(timer); S = null;
+  P = { mode, i: 0, answers: {}, left: 120 * 60, submitted: false };
+  if (mode === "exam") timer = setInterval(() => {
+    if (!P || P.submitted) return;
+    P.left--;
+    const t = document.getElementById("paper-timer");
+    if (t) t.textContent = fmt(P.left);
+    if (P.left <= 0) finishPaper();
+  }, 1000);
+  renderPaper();
+}
+
+function renderPaper() {
+  if (!P) return;
+  const q = APPSCCE_2024_QUESTIONS[P.i], chosen = P.answers[q.n], isPractice = P.mode === "practice";
+  app.replaceChildren();
+  const head = el("div", "bar", null, [
+    el("strong", 0, `Question ${q.n} of 100`),
+    el("span", "sub", isPractice ? "Practice Mode · self-paced" : "Exam Mode · 2 hours")
+  ]);
+  if (!isPractice) { const t = el("span", "timer", fmt(P.left)); t.id = "paper-timer"; head.append(t); }
+  app.append(head);
+  const progress = el("div", "paper-progress");
+  progress.append(el("div", 0, `Answered ${Object.keys(P.answers).length} / 100`));
+  const track = el("div", "paper-track"), fill = el("div", "paper-fill");
+  fill.style.width = (Object.keys(P.answers).length) + "%"; track.append(fill); progress.append(track);
+  app.append(progress, el("p", "q", q.q));
+  const opts = el("div", "opts paper-options");
+  q.options.forEach((option, i) => {
+    const letter = "ABCD"[i], b = btn(`${letter}. ${option}`, "opt", () => { P.answers[q.n] = letter; renderPaper(); });
+    if (chosen === letter) b.classList.add("pick");
+    if (isPractice && chosen) {
+      if (letter === q.answer) b.classList.add("right");
+      else if (letter === chosen) b.classList.add("wrong");
+    }
+    opts.append(b);
+  });
+  app.append(opts);
+  if (isPractice && chosen) {
+    const correct = chosen === q.answer;
+    app.append(el("p", correct ? "exp paper-correct" : "exp paper-incorrect", correct ? "Correct." : `Not quite. The official Set A answer is ${q.answer}.`));
+    app.append(el("p", "sub", q.explanation || "A detailed supplementary explanation has not yet been added for this question."));
+  }
+  const nav = el("div", "row paper-nav");
+  nav.append(btn("Previous", "btn alt", () => { P.i = Math.max(0, P.i - 1); renderPaper(); }, P.i === 0));
+  nav.append(btn("Next", "btn", () => { if (P.i === 99) { if (confirm("Finish and review the paper?")) finishPaper(); } else { P.i++; renderPaper(); } }));
+  nav.append(btn("Submit / Finish", "btn alt", () => { if (confirm("Submit the paper and view your result?")) finishPaper(); }));
+  nav.append(btn("Exit", "btn alt", () => { if (confirm("Exit this paper session? Your current answers will be lost.")) { clearInterval(timer); P = null; paperHome(); } }));
+  app.append(nav);
+  const grid = el("div", "paper-grid");
+  APPSCCE_2024_QUESTIONS.forEach((item, i) => {
+    const letter = P.answers[item.n];
+    const b = btn(String(item.n), (letter ? "ans " : "") + (i === P.i ? "cur" : ""), () => { P.i = i; renderPaper(); });
+    b.title = letter ? `Question ${item.n}: answered ${letter}` : `Question ${item.n}: unanswered`;
+    grid.append(b);
+  });
+  app.append(grid);
+}
+
+function finishPaper() {
+  if (!P || P.submitted) return;
+  clearInterval(timer); P.submitted = true;
+  let correct = 0, wrong = 0, skipped = 0;
+  APPSCCE_2024_QUESTIONS.forEach(q => {
+    const a = P.answers[q.n];
+    if (!a) skipped++; else if (a === q.answer) correct++; else wrong++;
+  });
+  const marks = correct * 2 - wrong * (2 / 3);
+  app.replaceChildren(el("h1", 0, P.mode === "exam" ? `${marks.toFixed(2)} / 200 marks` : `${correct} / 100 correct`));
+  app.append(el("p", "sub", `${correct} correct · ${wrong} wrong · ${skipped} unanswered`));
+  if (P.mode === "exam") app.append(el("p", "exp", `Official marking: ${correct} × 2 − ${wrong} × ⅔ = ${marks.toFixed(2)} marks.`));
+  app.append(el("div", "row", null, [
+    btn("Back to Paper", "btn", () => { P.submitted = false; P.i = 0; paperHome(); }),
+    btn("Review Answers", "btn alt", () => reviewPaper())
+  ]));
+  P.result = { correct, wrong, skipped, marks };
+}
+
+function reviewPaper() {
+  if (!P) return;
+  const result = P.result;
+  app.replaceChildren(el("h1", 0, "Paper review"), el("p", "sub", `${result.correct} correct · ${result.wrong} wrong · ${result.skipped} unanswered`));
+  app.append(btn("Back to result", "btn alt", () => finishPaper()));
+  APPSCCE_2024_QUESTIONS.forEach(q => {
+    const a = P.answers[q.n], correct = a === q.answer;
+    const item = el("section", "paper-review-item");
+    item.append(el("p", "review-question", `Q${q.n}. ${q.q}`));
+    if (!a) item.append(el("p", "review-status review-skipped", "Unanswered"));
+    else item.append(el("p", correct ? "review-status review-right" : "review-status review-wrong", `Your answer: ${a}`));
+    item.append(el("p", "review-status review-right", `Official answer: ${q.answer}. ${q.options["ABCD".indexOf(q.answer)]}`));
+    if (q.explanation) item.append(el("p", "sub", q.explanation));
+    app.append(item);
+  });
+}
+
 function navBar() {
   const t = el("div", "tabs");
   const home = btn("← Home", "tab nav-home", () => { page = "practice"; route(); });
   home.setAttribute("aria-label", "Return to Practice home");
   t.append(home);
-  [["practice", "Practice"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
+  [["practice", "Practice"], ["paper", "2024 Paper I"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
   return t;
 }
 
@@ -164,7 +295,7 @@ function materials() {
   });
 }
 
-const route = () => ({ practice: home, pyq: home, syllabus, materials })[page]();
+const route = () => ({ practice: home, paper: paperHome, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
