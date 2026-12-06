@@ -207,7 +207,19 @@ function quiz() {
   q.opts.forEach(o => {
     const b = btn(o, "opt", () => choose(o), done);
     if (S.mock && a === o) b.classList.add("pick");
-    if (done) { if (o === q.answer) b.classList.add("right"); else if (o === a) b.classList.add("wrong"); }
+    if (done) {
+      if (o === q.answer) {
+        b.classList.add("right");
+        const status = el("span", "answer-status", a === o ? "✓ CORRECT — YOUR ANSWER" : "✓ CORRECT ANSWER");
+        b.append(status);
+        b.setAttribute("aria-label", o + ". Correct answer.");
+      } else if (o === a) {
+        b.classList.add("wrong");
+        const status = el("span", "answer-status", "✕ YOUR ANSWER — INCORRECT");
+        b.append(status);
+        b.setAttribute("aria-label", o + ". Your answer, incorrect.");
+      }
+    }
     box.append(b);
   });
   app.append(head, el("p", "q", q.q), box);
