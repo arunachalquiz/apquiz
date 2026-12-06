@@ -32,10 +32,15 @@ function home() {
   keep(topicSel, topics); keep(selC, classes); keep(yearSel, years);
   const pass = q => inSrc(q) && (!examSel.size || !q.exam || examSel.has(q.exam)) && (!sel.size || sel.has(q.subject)) && (!topicSel.size || topicSel.has(q.topic)) && (src !== "ncert" || !selC.size || selC.has(q.cls)) && (!yearSel.size || yearSel.has(q.year));
   const pool = bank.filter(pass);
+  const filters = el("section", "filter-panel");
+  filters.append(el("div", "section-heading", null, [
+    el("div", 0, "PRACTICE CONFIGURATION"),
+    el("p", "section-note", "Choose an exam, subject and topic to build a focused question set.")
+  ]));
   const chipRow = (title, items, set, f) => {
     const d = el("div", "chips");
     items.forEach(s => { const b = el("button", "chip" + (set.has(s) ? " on" : ""), f(s)); b.onclick = () => { set.has(s) ? set.delete(s) : set.add(s); home(); }; d.append(b); });
-    app.append(el("h2", 0, title), d);
+    filters.append(el("h2", 0, title), d);
   };
   const pick = (label, key, opts, f) => {
     const s = el("select");
@@ -44,29 +49,62 @@ function home() {
     return el("label", 0, label, [s]);
   };
   const tabs = el("div", "tabs");
-  [["all", "All"], ["ncert", "NCERT"], ["other", "Exam GK"]].forEach(([k, t]) => { const b = el("button", "tab" + (cfg.src === k ? " on" : ""), t); b.onclick = () => { cfg.src = k; home(); }; tabs.append(b); });
-  app.append(el("h1", 0, "Arunachal MCQ practice"), el("p", "sub", `${bank.length} questions saved`), navBar());
-  if (!pyq) app.append(tabs);
+  [["all", "All questions"], ["ncert", "NCERT"], ["other", "Exam GK"]].forEach(([k, t]) => { const b = el("button", "tab" + (cfg.src === k ? " on" : ""), t); b.onclick = () => { cfg.src = k; home(); }; tabs.append(b); });
+  const brand = el("div", "portal-brand", null, [
+    el("div", "brand-mark", "AP"),
+    el("div", "brand-copy", null, [el("strong", 0, "APQUIZ"), el("span", 0, "ARUNACHAL PRADESH EXAM PREPARATION")])
+  ]);
+  const hero = el("header", "portal-header", null, [
+    brand,
+    el("div", "portal-intro", null, [
+      el("p", "eyebrow", "LEARN · PRACTISE · PROGRESS"),
+      el("h1", 0, "Arunachal Examination Portal"),
+      el("p", "sub", "A focused preparation space for APPSC and UPSC aspirants.")
+    ]),
+    el("div", "portal-count", null, [el("strong", 0, String(bank.length)), el("span", 0, "QUESTIONS IN BANK")])
+  ]);
+  app.append(hero, navBar());
+  if (!pyq) filters.append(tabs);
   if (pyq && !base.length) app.append(el("p", "exp", "No past-year questions yet. Add a year to a question's tags in questions.js, for example { exam: \"APPSC\", year: 2024 }. APPSC also publishes question-cum-answer booklets on appsc.gov.in (see Materials)."));
   chipRow("Exam (none selected means both)", ["UPSC", "APPSC"], examSel, x => x);
   if (src === "ncert") chipRow("Class (none selected means all)", classes, selC, c => "Class " + c);
   chipRow("Subjects (none selected means all)", subjects, sel, s => s);
   if (topics.length) chipRow("Topics", topics, topicSel, t => t);
   if (years.length) chipRow("Past-year questions", years, yearSel, y => y);
+  app.append(filters);
   const msg = el("p", "bad"), missed = bank.filter(q => store.miss[q.id]), marked = bank.filter(q => store.bm[q.id]);
   const run = (n, mock) => pool.length ? begin(shuffle(pool).slice(0, n), mock) : msg.textContent = "No questions match these filters.";
-  app.append(el("h2", 0, `Practice (${pool.length} questions match)`),
-    pick("Questions", "n", [10, 25, 50, 999], n => n === 999 ? "All" : n),
-    el("div", "row", null, [btn("Start practice", "btn", () => run(cfg.n, false)),
-      btn(`Mistakes (${missed.length})`, "btn alt", () => begin(shuffle(missed), false), !missed.length),
-      btn(`Saved (${marked.length})`, "btn alt", () => begin(shuffle(marked), false), !marked.length)]),
-    el("h2", 0, "Mock test (timed, 72 seconds per question)"),
-    pick("Negative marking", "neg", [0, 0.25, 1 / 3], n => n === 0 ? "None" : n === 1 / 3 ? "1/3 mark" : "1/4 mark"),
-    el("div", "row", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true)))), msg);
+  const practicePanel = el("section", "practice-panel", null, [
+    el("div", "section-heading", null, [
+      el("div", 0, "START PRACTISING"),
+      el("p", "section-note", `${pool.length} questions match your current selection.`)
+    ]),
+    el("div", "practice-settings", null, [
+      pick("Questions per practice set", "n", [10, 25, 50, 999], n => n === 999 ? "All available" : n),
+      pick("Negative marking", "neg", [0, 0.25, 1 / 3], n => n === 0 ? "None" : n === 1 / 3 ? "1/3 mark" : "1/4 mark")
+    ]),
+    el("div", "practice-actions", null, [
+      btn("Start practice", "btn", () => run(cfg.n, false)),
+      btn(`Review mistakes · ${missed.length}`, "btn alt", () => begin(shuffle(missed), false), !missed.length),
+      btn(`Saved questions · ${marked.length}`, "btn alt", () => begin(shuffle(marked), false), !marked.length)
+    ]),
+    el("div", "mock-row", null, [
+      el("div", 0, null, [el("strong", 0, "Timed mock test"), el("span", "section-note", "72 seconds per question · choose a test length")]),
+      el("div", "mock-actions", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true)))])
+    ]),
+    msg
+  ]);
+  app.append(practicePanel);
   const rows = all.filter(s => store.subj[s]).map(s => { const { a, c } = store.subj[s]; return el("tr", 0, null, [el("td", 0, s), el("td", 0, a), el("td", 0, Math.round(100 * c / a) + "%")]); });
   if (rows.length) {
-    app.append(el("h2", 0, "Your accuracy by subject"), el("table", "stats", null, [el("tr", 0, null, [el("th", 0, "Subject"), el("th", 0, "Attempted"), el("th", 0, "Correct")]), ...rows]),
-      el("div", "row", null, [btn("Reset progress", "btn alt", () => { if (confirm("Clear accuracy and mistakes? Saved questions are kept.")) { store.subj = {}; store.miss = {}; save(); home(); } })]));
+    app.append(el("section", "progress-panel", null, [
+      el("div", "section-heading", null, [
+        el("div", 0, "YOUR PERFORMANCE"),
+        el("p", "section-note", "Your practice accuracy, saved in this browser.")
+      ]),
+      el("table", "stats", null, [el("tr", 0, null, [el("th", 0, "Subject"), el("th", 0, "Attempted"), el("th", 0, "Correct")]), ...rows]),
+      el("div", "row", null, [btn("Reset progress", "btn alt", () => { if (confirm("Clear accuracy and mistakes? Saved questions are kept.")) { store.subj = {}; store.miss = {}; save(); home(); } })])
+    ]));
   }
   const side = el("div", "side", null, [el("h2", 0, "Browse by topic")]);
   subjects.forEach(s => {
