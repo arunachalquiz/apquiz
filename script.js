@@ -337,6 +337,7 @@ function apssb() {
     el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Mock tests ready")])
   ]);
   app.append(stats);
+  app.append(btn("Open APSSB PYQ Map · 200 questions", "btn", () => { page = "apssb-pyq-map"; route(); }));
 
   const sections = [
     ["Syllabus", "Browse the APSSB exam syllabus and track completed topics.", "Syllabus"],
@@ -392,7 +393,81 @@ function materials() {
   });
 }
 
-const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, pyq: home, syllabus, materials })[page]();
+function apssbPyqMap() {
+  clearInterval(timer); S = null; P = null;
+  const papers = [PYQ_ANALYSIS, ...(typeof PYQ_ANALYSIS_ADDITIONAL === "undefined" ? [] : PYQ_ANALYSIS_ADDITIONAL)];
+  const total = papers.reduce((n, paper) => n + paper.questions.length, 0);
+  const paperNames = papers.map(paper => paper.paper + " " + paper.year).join(" + ");
+  const homeButton = btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); });
+  app.replaceChildren(el("h1", 0, "APSSB PYQ Map"), el("p", "sub", paperNames + " · " + total + " questions"), homeButton);
+  const questions = papers.flatMap(paper => paper.questions.map(([questionNo, subject, topic, topics, summary, pdfPage]) => ({
+    id: paper.exam + "|" + paper.paper + "|" + paper.year + "|" + questionNo,
+    exam: paper.exam, paper: paper.paper, year: paper.year, set: paper.set,
+    questionNo, subject, topic, topics, summary,
+    source: paper.source ? paper.source + "#page=" + pdfPage : ""
+  })));
+  const groups = new Map();
+  questions.forEach(q => {
+    const subject = q.subject || "Unclassified", topic = q.topic || "Unclassified";
+    if (!groups.has(subject)) groups.set(subject, new Map());
+    const byTopic = groups.get(subject);
+    if (!byTopic.has(topic)) byTopic.set(topic, { questions: new Map(), subtopics: new Map() });
+    const entry = byTopic.get(topic);
+    entry.questions.set(q.id, q);
+    (q.topics && q.topics.length ? q.topics : ["General"]).forEach(subtopic => {
+      if (!entry.subtopics.has(subtopic)) entry.subtopics.set(subtopic, new Map());
+      entry.subtopics.get(subtopic).set(q.id, q);
+    });
+  });
+  store.pyqImportance = store.pyqImportance || {};
+  const importance = key => {
+    const select = el("select", "importance-select");
+    select.setAttribute("aria-label", "Set importance");
+    [["", "Importance"], ["High", "High"], ["Medium", "Medium"], ["Low", "Low"]].forEach(([value, label]) => {
+      const option = el("option", 0, label); option.value = value; select.append(option);
+    });
+    select.value = store.pyqImportance[key] || "";
+    select.onchange = () => { if (select.value) store.pyqImportance[key] = select.value; else delete store.pyqImportance[key]; save(); };
+    return select;
+  };
+  const renderQuestion = (q, block) => {
+    const row = el("article", "pyq-map-item");
+    const detail = el("div", "pyq-map-detail");
+    detail.append(el("span", "review-question", q.year + " " + q.paper + ": " + q.summary + " (Q" + q.questionNo + ")"));
+    if (q.source) {
+      const link = el("a", "link pyq-map-source", "PDF");
+      link.href = q.source; link.target = "_blank"; link.rel = "noopener"; detail.append(link);
+    }
+    row.append(detail); block.append(row);
+  };
+  groups.forEach((byTopic, subject) => {
+    const section = el("section", "pyq-map-subject");
+    const ids = new Set([...byTopic.values()].flatMap(entry => [...entry.questions.keys()]));
+    section.append(el("h2", 0, subject + " · " + ids.size + (ids.size === 1 ? " question" : " questions")));
+    let topicNumber = 0;
+    byTopic.forEach((entry, topic) => {
+      topicNumber++;
+      const block = el("div", "pyq-map-topic");
+      const topicIds = [...entry.questions.keys()];
+      block.append(el("div", "pyq-map-heading", null, [
+        el("h3", 0, topicNumber + ". " + topic + " (" + topicIds.length + (topicIds.length === 1 ? " question)" : " questions)")),
+        importance("APSSB|" + subject + "|" + topic)
+      ]));
+      entry.subtopics.forEach((items, subtopic) => {
+        const sub = el("div", "pyq-map-subtopic"), subIds = [...items.keys()];
+        sub.append(el("div", "pyq-map-heading", null, [
+          el("h4", 0, subtopic + " (" + subIds.length + (subIds.length === 1 ? " question)" : " questions)")),
+          importance("APSSB|" + subject + "|" + topic + "|" + subtopic)
+        ]));
+        subIds.map(id => items.get(id)).forEach(q => renderQuestion(q, sub));
+        block.append(sub);
+      });
+      section.append(block);
+    });
+    app.append(section);
+  });
+}
+const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
