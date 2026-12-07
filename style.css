@@ -497,3 +497,19 @@ select {
   .exam-choice-card { min-height:125px; padding:18px; }
   .exam-section-card { min-height:140px; }
 }
+
+
+/* APSSB PYQ Map */
+.pyq-map-subject { margin: 26px 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: transparent; }
+.pyq-map-subject h2 { margin: 17px 0 12px; font-size: 1.12rem; }
+.pyq-map-topic { margin: 20px 0; padding: 0; border-radius: 0; background: transparent; }
+.pyq-map-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; }
+.pyq-map-topic h3 { margin: 0; color: #304664; font-size: 1rem; }
+.pyq-map-subtopic { margin: 9px 0 0; padding: 0 0 0 18px; border: 0; background: transparent; }
+.pyq-map-subtopic h4 { margin: 0; color: #304664; font-size: .94rem; }
+.importance-select { min-height: 30px; padding: 4px 8px; font-size: .78rem; }
+.pyq-map-item { position: relative; padding: 4px 0 4px 22px; }
+.pyq-map-item::before { content: "•"; position: absolute; left: 7px; top: 4px; color: var(--ink); }
+.pyq-map-detail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pyq-map-detail .review-question { margin: 0; font-size: .9rem; line-height: 1.45; }
+.pyq-map-source { flex: none; font-size: .82rem; }
