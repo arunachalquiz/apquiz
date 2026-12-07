@@ -320,6 +320,11 @@ function navBar() {
   return t;
 }
 
+function apssbPaperFiles() {
+  return [PYQ_ANALYSIS, ...(typeof PYQ_ANALYSIS_ADDITIONAL === "undefined" ? [] : PYQ_ANALYSIS_ADDITIONAL)]
+    .filter(paper => paper.exam === "APSSB" && paper.source);
+}
+
 function apssb() {
   clearInterval(timer); S = null; P = null;
   app.replaceChildren(
@@ -341,25 +346,28 @@ function apssb() {
 
   const sections = [
     ["Syllabus", "Browse the APSSB exam syllabus and track completed topics.", "Syllabus"],
-    ["Previous-year papers", "Attempt complete APSSB papers year by year, with answer review and score calculation.", "Paper library"],
+    ["Previous-year papers", "Browse official APSSB previous-year question papers as PDFs.", "PDF library"],
     ["Topic-wise practice", "Practise questions by subject and topic, with instant feedback and explanations.", "Question bank"],
     ["Mock examinations", "Take timed tests, move between questions, submit and review your performance.", "Mock tests"],
     ["Study materials", "Keep official notifications and reference PDFs together in one place.", "Materials"]
   ];
   const grid = el("div", "apssb-grid");
   sections.forEach(([title, desc, tag]) => {
-    grid.append(el("section", "apssb-card", null, [
+    const isPaperLibrary = title === "Previous-year papers";
+    const card = el("section", "apssb-card", null, [
       el("span", "apssb-tag", tag),
       el("h2", 0, title),
       el("p", "sub", desc),
-      el("span", "apssb-status", "Ready for source content")
-    ]));
+      el("span", "apssb-status", isPaperLibrary ? (apssbPaperFiles().length + " PDF" + (apssbPaperFiles().length === 1 ? "" : "s") + " available") : "Ready for source content")
+    ]);
+    if (isPaperLibrary) card.append(btn("View question-paper PDFs", "btn alt", () => { page = "apssbPapers"; route(); }));
+    grid.append(card);
   });
   app.append(grid);
 
   app.append(el("section", "apssb-source", null, [
     el("h2", 0, "Add official APSSB content"),
-    el("p", "sub", "The APSSB workspace is set up, but no APSSB question papers, verified answer keys or study files have been added yet. Upload the official paper PDFs and answer keys to populate the practice and mock-test sections."),
+    el("p", "sub", "Open Previous-year papers to browse the official PDFs currently available. Papers without a verified PDF link are not listed."),
     el("p", "apssb-note", "Source-first workflow: question wording and options will be preserved from the uploaded papers; answer keys will be checked separately. No sample or invented questions are included.")
   ]));
 }
@@ -391,6 +399,31 @@ function materials() {
     app.append(el("h2", 0, g));
     list.forEach(([, title, url, note]) => { const local = !/^https?:/.test(url), a = el("a", "link", local ? `${title} (PDF, download)` : title); a.href = url; if (local) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; } app.append(a); if (note) app.append(el("p", "sub", note)); });
   });
+}
+
+function apssbPapers() {
+  clearInterval(timer); S = null; P = null;
+  const papers = apssbPaperFiles();
+  app.replaceChildren(
+    el("h1", 0, "APSSB Previous-Year Papers"),
+    el("p", "sub", "Official APSSB question papers in PDF format."),
+    btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); })
+  );
+  const panel = el("section", "filter-panel");
+  if (!papers.length) panel.append(el("p", "exp", "No APSSB question-paper PDFs have been added yet."));
+  papers.forEach(paper => {
+    const card = el("section", "practice-panel", null, [
+      el("h2", 0, paper.paper + " " + paper.year + " · Question Paper" + (paper.set ? " · Set " + paper.set : "")),
+      el("p", "section-note", "Official question paper PDF" + (paper.questions?.length ? " · " + paper.questions.length + " questions analyzed" : ""))
+    ]);
+    const link = el("a", "btn", "Open PDF");
+    link.href = paper.source;
+    link.target = "_blank";
+    link.rel = "noopener";
+    card.append(link);
+    panel.append(card);
+  });
+  app.append(panel);
 }
 
 function apssbPyqMap() {
@@ -467,7 +500,7 @@ function apssbPyqMap() {
     app.append(section);
   });
 }
-const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
+const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPapers, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
