@@ -542,3 +542,36 @@ select {
   .india-map-status { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .india-map-shape { transition: none; } }
+
+/* APSSB PDF paper cards */
+.apssb-paper-list {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin-top: 17px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 13px rgba(23,44,76,.035);
+}
+.apssb-paper-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+}
+.apssb-paper-details { min-width: 0; }
+.apssb-paper-card h2 { margin: 0; color: #304664; font-size: .92rem; }
+.apssb-paper-card .section-note { margin: 6px 0 0; color: var(--mute); font-size: .83rem; line-height: 1.5; }
+.apssb-paper-card .btn { justify-self: end; white-space: nowrap; text-decoration: none; }
+@media (max-width: 600px) {
+  .apssb-paper-list { padding: 12px; }
+  .apssb-paper-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 15px; }
+  .apssb-paper-card .btn { justify-self: stretch; width: 100%; }
+}
