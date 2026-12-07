@@ -426,12 +426,14 @@ function apssbPapers() {
     el("p", "sub", "Official APSSB question papers in PDF format."),
     btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); })
   );
-  const panel = el("section", "filter-panel");
+  const panel = el("section", "apssb-paper-list");
   if (!papers.length) panel.append(el("p", "exp", "No APSSB question-paper PDFs have been added yet."));
   papers.forEach(paper => {
-    const card = el("section", "practice-panel", null, [
-      el("h2", 0, paper.paper + " " + paper.year + " · Question Paper" + (paper.set ? " · Set " + paper.set : "")),
-      el("p", "section-note", "Official question paper PDF" + (paper.questions?.length ? " · " + paper.questions.length + " questions analyzed" : ""))
+    const card = el("article", "apssb-paper-card", null, [
+      el("div", "apssb-paper-details", null, [
+        el("h2", 0, paper.paper + " " + paper.year + " · Question Paper" + (paper.set ? " · Set " + paper.set : "")),
+        el("p", "section-note", "Official question paper PDF" + (paper.questions?.length ? " · " + paper.questions.length + " questions analyzed" : ""))
+      ])
     ]);
     const link = el("a", "btn", "Open PDF");
     link.href = paper.source;
