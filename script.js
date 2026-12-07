@@ -11,6 +11,157 @@ const bank = QUESTIONS.map(([subject, q, answer, wrong, exp, t]) => ({ subject, 
     return ok;
   });
 
+const APSSB_PRACTICE_TOPICS = {
+  Polity: [
+    { label: "Historical Evolution and Features", tags: ["Historical Evolution and Features"] },
+    { label: "Preamble to the Indian Constitution", tags: ["Preamble"] },
+    { label: "Union and its Territory", tags: ["Union and its Territory"] },
+    { label: "Citizenship", tags: ["Citizenship"] },
+    { label: "Fundamental Rights", tags: ["Fundamental Rights"] },
+    { label: "Directive Principles of State Policy", tags: ["Directive Principles of State Policy"] },
+    { label: "Fundamental Duties", tags: ["Fundamental Duties"] },
+    { label: "Constitutional Amendments and Basic Structure", tags: ["Constitutional Amendments", "Basic Structure"] },
+    { label: "Parts and Schedules of the Constitution", tags: ["Parts of the Constitution", "Schedules of the Constitution"] },
+    { label: "Centre-State Relations", tags: ["Centre-State Relations"] },
+    { label: "Inter-State Relations", tags: ["Inter-State Relations", "Inter-State Council", "Inter-State Water Disputes"] },
+    { label: "Emergency Provisions", tags: ["Emergency Provisions"] },
+    { label: "The President", tags: ["President"] },
+    { label: "Vice President", tags: ["Vice President"] },
+    { label: "Prime Minister", tags: ["Prime Minister"] },
+    { label: "Central Council of Ministers", tags: ["Central Council of Ministers"] },
+    { label: "Parliament", tags: ["Parliament"] },
+    { label: "Parliamentary Committees", tags: ["Parliamentary Committees"] },
+    { label: "Parliamentary Process", tags: ["Legislative Procedure", "Parliamentary Privileges", "Budget Process"] },
+    { label: "Anti-Defection Law", tags: ["Anti-Defection", "Tenth Schedule"] },
+    { label: "Elections and Representation", tags: ["Elections and Representation", "Election Commission", "Representation of the People Act", "Delimitation"] },
+    { label: "State Legislature", tags: ["State Legislature"] },
+    { label: "Supreme Court", tags: ["Supreme Court"] },
+    { label: "High Courts", tags: ["High Court"] },
+    { label: "Judicial Review, PIL and Tribunals", tags: ["Judicial Review", "Public Interest Litigation", "Tribunals"] },
+    { label: "The Governor", tags: ["Governor"] },
+    { label: "Chief Minister", tags: ["Chief Minister"] },
+    { label: "State Council of Ministers", tags: ["State Council of Ministers"] },
+    { label: "Union Territories", tags: ["Union Territories"] },
+    { label: "Scheduled and Tribal Areas", tags: ["Scheduled and Tribal Areas"] },
+    { label: "Panchayati Raj", tags: ["Panchayati Raj"] },
+    { label: "Municipalities", tags: ["Municipalities"] },
+    { label: "73rd and 74th Constitutional Amendments", tags: ["73rd Amendment", "74th Amendment"] },
+    { label: "Constitutional Bodies", tags: ["Constitutional Bodies"] },
+    { label: "Non-Constitutional Bodies", tags: ["Non-Constitutional Bodies"] },
+    { label: "Arunachal Pradesh and Northeast Polity (verify with official sources)", tags: ["Arunachal Pradesh and Northeast Polity"] }
+  ],
+  "History-Ancient History": [
+    { label: "Prehistoric India", tags: ["Prehistoric India", "Palaeolithic", "Mesolithic", "Neolithic", "Chalcolithic", "Megalithic"] },
+    { label: "Indus Valley Civilization", tags: ["Indus Valley Civilization", "Harappan Civilization"] },
+    { label: "Vedic Society", tags: ["Vedic Society", "Vedic Period"] },
+    { label: "Mahajanapadas and Rise of Magadha", tags: ["Ancient India", "Mahajanapadas", "Rise of Magadha", "Haryanka Dynasty", "Shishunaga Dynasty", "Nanda Dynasty"] },
+    { label: "Growth of Jainism and Buddhism", tags: ["Growth of Jainism and Buddhism", "Jainism", "Buddhism"] },
+    { label: "Mauryan Empire", tags: ["Mauryan Empire", "Maurya Empire", "Ashoka", "Mauryan Administration"] },
+    { label: "Post-Mauryan Kingdoms", tags: ["Post-Mauryan Kingdoms", "Shunga", "Kanva", "Indo-Greek", "Shaka", "Kushan", "Satavahana"] },
+    { label: "Imperial Guptas", tags: ["Imperial Guptas", "Gupta Empire", "Gupta Administration"] },
+    { label: "Harshavardhana", tags: ["Harshavardhana", "Pushyabhuti Dynasty"] },
+    { label: "Sangam Age and Ancient Tamil Kingdoms", tags: ["Sangam Age", "Sangam Literature", "Chera", "Chola", "Pandya"] },
+    { label: "Southern Dynasties", tags: ["Southern Dynasties", "Pallava", "Chalukya", "Rashtrakuta"] },
+    { label: "Ancient Art, Architecture and Cultural Heritage", tags: ["Ancient Art", "Ancient Architecture", "Buddhist Heritage", "Indian Temples", "Ajanta", "Sanchi", "Meenakshi Temple"] },
+    { label: "Ancient Literature, Science and Education", tags: ["Ancient Literature", "Ancient Science", "Ancient Education", "Taxila", "Nalanda"] },
+    { label: "Ancient Economy, Trade and Administration", tags: ["Ancient Economy", "Ancient Trade", "Ancient Administration", "Guilds", "Urbanization"] },
+    { label: "Archaeological Sources, Inscriptions and Coins", tags: ["Archaeological Sources", "Inscriptions", "Ancient Coins", "Epigraphy"] }
+  ],
+  "History-Medieval History": [
+    { label: "Delhi Sultanate", tags: ["Delhi Sultanate", "Slave Dynasty", "Khalji Dynasty", "Tughlaq Dynasty", "Sayyid Dynasty", "Lodi Dynasty"] },
+    { label: "Early Mughals and Sur Empire", tags: ["Babur", "Humayun", "Sher Shah Suri", "Sur Empire"] },
+    { label: "Consolidation and Expansion of the Empire - Akbar", tags: ["Akbar", "Mughal Empire", "Mughal Expansion"] },
+    { label: "Later Mughals", tags: ["Jahangir", "Shah Jahan", "Aurangzeb", "Later Mughals"] },
+    { label: "Regional Kingdoms and Powers", tags: ["Vijayanagara Empire", "Bahmani Kingdom", "Marathas", "Sikhs", "Ahom Kingdom"] },
+    { label: "Bhakti and Sufi Movements", tags: ["Bhakti Movement", "Sufi Movement", "Bhakti and Sufi"] },
+    { label: "Mughal Administration", tags: ["Mughal Administration", "Mansabdari", "Jagirdari", "Mughal Revenue System"] },
+    { label: "Art, Architecture and Literature", tags: ["Medieval Art", "Medieval Architecture", "Mughal Architecture", "Medieval Literature"] },
+    { label: "Trade, Agriculture and Urban Life", tags: ["Medieval Trade", "Medieval Agriculture", "Medieval Urban Life", "Medieval Economy"] },
+    { label: "Economic Life - Patterns and Prospects", tags: ["Economic Life", "Medieval Economy"] },
+    { label: "The Deccan and the Mughals (up to 1657)", tags: ["Deccan", "Mughals in the Deccan"] },
+    { label: "Struggle for Empire in North India", tags: ["Struggle for Empire in North India"] },
+    { label: "Climax and Crisis of the Mughal Empire", tags: ["Mughal Decline", "Crisis of the Mughal Empire"] },
+    { label: "India in the First Half of the Seventeenth Century", tags: ["India in the First Half of the Seventeenth Century"] }
+  ],
+  "History-Modern History": [
+    { label: "Scenario Before 1857", tags: ["Scenario Before 1857", "Company Rule", "East India Company"] },
+    { label: "European Expansion and Establishment of British Rule", tags: ["European Expansion", "British Conquest", "British Rule", "Battle of Plassey", "Battle of Buxar"] },
+    { label: "Structure of Government and Economic Policies, 1757-1857", tags: ["British Administration", "Colonial Economic Policies", "1757-1857", "Land Revenue Systems", "Drain of Wealth", "Deindustrialization"] },
+    { label: "Revolt of 1857", tags: ["Revolt of 1857", "Rebellion of 1857", "Sepoy Mutiny"] },
+    { label: "British Administration and Constitutional Developments", tags: ["British Administration After 1858", "Constitutional Acts", "Regulating Act", "Government of India Act", "Indian Councils Act"] },
+    { label: "Peasant, Tribal and Regional Resistance", tags: ["Peasant Movements", "Tribal Movements", "Regional Resistance", "Northeast Resistance"] },
+    { label: "Socio-Religious Reform Movements", tags: ["Socio-Religious Reform", "Brahmo Samaj", "Arya Samaj", "Prarthana Samaj", "Aligarh Movement"] },
+    { label: "National Movement, 1858-1905", tags: ["National Movement 1858-1905", "Indian National Congress", "Moderates", "Early Nationalism"] },
+    { label: "National Movement, 1905-1918", tags: ["National Movement 1905-1918", "Swadeshi Movement", "Extremists", "Home Rule Movement"] },
+    { label: "Revolutionary Movements", tags: ["Revolutionary Movement", "Revolutionary Nationalism", "Indian Revolutionaries"] },
+    { label: "Gandhian Movements and the Struggle for Swaraj", tags: ["Gandhian Movement", "Non-Cooperation Movement", "Civil Disobedience Movement", "Quit India Movement", "Struggle for Swaraj"] },
+    { label: "Towards Independence: INA, Partition and Independence", tags: ["Indian National Army", "INA", "Cabinet Mission", "Partition", "Indian Independence"] }
+  ],
+  "History-Post Independence India": [
+    { label: "Making of the Constitution and Establishment of the Republic", tags: ["Constitution Making", "Constituent Assembly", "Republic of India", "Constitution of India"] },
+    { label: "National Integration and State Reorganization", tags: ["National Integration", "Integration of Princely States", "Princely States", "State Reorganization", "States Reorganisation"] },
+    { label: "Linguistic Regionalism in India", tags: ["Linguistic Regionalism", "Linguistic States", "Linguistic Reorganization"] },
+    { label: "Tribal Policy and Development", tags: ["Tribal Policy", "Tribal Development", "Scheduled Tribes", "Tribal Issues"] },
+    { label: "Northeast Regional Movements", tags: ["Northeast Regional Movements", "Northeast India", "Regional Movements", "Autonomy Movements"] },
+    { label: "Women in India Since Independence", tags: ["Women Since Independence", "Women in India", "Women and Society"] },
+    { label: "Caste and Social Change", tags: ["Caste", "Social Change", "Caste Issues", "Social Consolidation"] },
+    { label: "Agriculture and the Green Revolution", tags: ["Agriculture", "Green Revolution", "Agricultural Development"] },
+    { label: "Land Reforms", tags: ["Land Reforms", "Land Reform"] },
+    { label: "Wars, Foreign Policy and Neighbouring Countries", tags: ["India Foreign Policy", "India's Neighbours", "India Pakistan Relations", "India China Relations", "Indo-Pak Wars"] },
+    { label: "Economic Planning and Policy Changes", tags: ["Economic Planning", "Five Year Plans", "Planning Commission", "Economic Policy"] },
+    { label: "Emergency and Restoration of Democracy", tags: ["National Emergency 1975", "Emergency", "Restoration of Democracy"] },
+    { label: "Economic Liberalization Since 1991", tags: ["Economic Liberalization", "Economic Reforms 1991", "Liberalization"] },
+    { label: "Social Movements and Societal Change", tags: ["Social Movements", "Social Change", "Societal Change"] }
+  ],
+  "Geography-Physical Geography": [
+    { label: "Interior of the Earth, Rocks and Plate Tectonics", tags: ["Interior of the Earth", "Rocks", "Plate Tectonics"] },
+    { label: "Geomorphology", tags: ["Geomorphology", "Landforms", "Geomorphic Processes"] },
+    { label: "Climatology", tags: ["Climatology", "Atmosphere", "Weather and Climate"] },
+    { label: "Oceanography", tags: ["Oceanography", "Ocean Currents", "Tides"] },
+    { label: "Biogeography", tags: ["Biogeography", "Ecosystems", "Biomes"] },
+    { label: "India: Location, Extent and Neighbours", tags: ["India Location", "India Extent", "India Neighbours"] },
+    { label: "India's Physiographic Divisions", tags: ["Indian Physiography", "Physiographic Divisions of India"] },
+    { label: "Indian Rivers and Drainage", tags: ["Indian Rivers", "Drainage Systems of India", "River Systems"] },
+    { label: "Indian Climate and Monsoon", tags: ["Indian Climate", "Indian Monsoon", "Monsoon"] },
+    { label: "Soils, Natural Vegetation and Resources", tags: ["Indian Soils", "Natural Vegetation", "Natural Resources"] },
+    { label: "Arunachal Pradesh and Northeast Geography", tags: ["Arunachal Geography", "Northeast Geography", "Geography of Arunachal Pradesh"] }
+  ],
+  "Geography-Human Geography": [
+    { label: "Demography", tags: ["Demography", "Population"] },
+    { label: "Population Distribution and Migration", tags: ["Population Distribution", "Migration"] },
+    { label: "Urbanization and Settlements", tags: ["Urbanization", "Settlements", "Settlement Geography"] },
+    { label: "Agriculture, Minerals and Resource Distribution", tags: ["Agriculture", "Minerals", "Resource Distribution"] },
+    { label: "Industries and Industrial Regions", tags: ["Industries", "Industrial Regions"] },
+    { label: "Transport and Connectivity", tags: ["Transport", "Connectivity"] }
+  ],
+  Economics: [
+    { label: "Indian Economy and Planning", tags: ["Indian Economy", "Economic Planning", "Planning"] },
+    { label: "Resource Mobilization", tags: ["Resource Mobilization"] },
+    { label: "Inclusive Growth", tags: ["Inclusive Growth"] },
+    { label: "Fiscal and Monetary Policy", tags: ["Fiscal Policy", "Monetary Policy"] },
+    { label: "Taxation", tags: ["Taxation", "Taxes"] },
+    { label: "Government Budgeting", tags: ["Government Budget", "Budgeting"] },
+    { label: "Banking", tags: ["Banking", "Banks"] },
+    { label: "Foreign Trade and International Organizations", tags: ["Foreign Trade", "International Organizations", "International Trade"] },
+    { label: "Agriculture", tags: ["Agriculture", "Agricultural Economy"] },
+    { label: "Land Reforms", tags: ["Land Reforms", "Land Reform"] },
+    { label: "Industry", tags: ["Industry", "Industrial Development"] },
+    { label: "Infrastructure", tags: ["Infrastructure"] },
+    { label: "Food Security", tags: ["Food Security", "Public Distribution System"] },
+    { label: "Investment Models", tags: ["Investment Models", "Public-Private Partnership"] },
+    { label: "Poverty, Inequality and Human Development", tags: ["Poverty", "Inequality", "Human Development"] },
+    { label: "National Income and GDP", tags: ["National Income", "GDP", "Economic Growth"] },
+    { label: "Inflation and Price Indices", tags: ["Inflation", "Price Indices"] },
+    { label: "Employment and Unemployment", tags: ["Employment", "Unemployment"] },
+    { label: "RBI and Financial Markets", tags: ["RBI", "Reserve Bank of India", "Financial Markets", "Financial Inclusion"] },
+    { label: "Public Finance: Debt, Deficits and Subsidies", tags: ["Public Finance", "Public Debt", "Fiscal Deficit", "Subsidies", "Public Expenditure"] },
+    { label: "Balance of Payments, Exchange Rates and Foreign Investment", tags: ["Balance of Payments", "Exchange Rates", "Foreign Investment", "FDI"] },
+    { label: "Economic Reforms Since 1991", tags: ["Economic Reforms", "Liberalization", "Privatization", "Globalization"] },
+    { label: "Government Schemes and Economic Institutions", tags: ["Government Schemes", "Economic Institutions"] },
+    { label: "Arunachal Pradesh Economy", tags: ["Arunachal Pradesh Economy", "Economy of Arunachal Pradesh", "State Economy"] }
+  ]
+};
+
 if (APPSCCE_2024_QUESTIONS.length !== 100 || APPSCCE_2024_QUESTIONS.some(q => APPSCCE_2024_SET_A_KEY[q.n] !== q.answer)) {
   console.error("APPSCCE 2024 paper data does not match the official Set A answer key.");
 }
@@ -356,6 +507,7 @@ function apssb() {
   sections.forEach(([title, desc, tag]) => {
     const isPaperLibrary = title === "Previous-year papers";
     const isIndiaMap = title === "India Map";
+    const isTopicPractice = title === "Topic-wise practice";
     const status = isPaperLibrary
       ? (apssbPaperFiles().length + " PDF" + (apssbPaperFiles().length === 1 ? "" : "s") + " available")
       : isIndiaMap ? "Interactive reference" : "Ready for source content";
@@ -367,6 +519,7 @@ function apssb() {
     ]);
     if (isPaperLibrary) card.append(btn("View question-paper PDFs", "btn alt", () => { page = "apssbPapers"; route(); }));
     if (isIndiaMap) card.append(btn("Explore India map", "btn alt", () => { page = "apssbIndiaMap"; route(); }));
+    if (isTopicPractice) card.append(btn("Browse subject topics", "btn alt", () => { page = "apssbPractice"; route(); }));
     grid.append(card);
   });
   app.append(grid);
@@ -376,6 +529,47 @@ function apssb() {
     el("p", "sub", "Open Previous-year papers to browse the official PDFs currently available. Papers without a verified PDF link are not listed."),
     el("p", "apssb-note", "Source-first workflow: question wording and options will be preserved from the uploaded papers; answer keys will be checked separately. No sample or invented questions are included.")
   ]));
+}
+
+
+function apssbPractice() {
+  clearInterval(timer); S = null; P = null;
+  const homeButton = btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); });
+  app.replaceChildren(
+    el("h1", 0, "APSSB Topic-wise Practice"),
+    el("p", "sub", "Choose a subject topic to practise. Counts include only questions tagged for APSSB."),
+    homeButton
+  );
+  const search = el("input", "topic-practice-search");
+  search.type = "search";
+  search.placeholder = "Search subjects or topics";
+  search.setAttribute("aria-label", "Search APSSB practice subjects or topics");
+  const grid = el("div", "topic-card-grid");
+  const questions = bank.filter(q => q.exam === "APSSB");
+  const draw = () => {
+    grid.replaceChildren();
+    const query = search.value.trim().toLocaleLowerCase();
+    Object.entries(APSSB_PRACTICE_TOPICS).forEach(([subject, topics]) => {
+      const visible = topics.filter(entry => !query || subject.toLocaleLowerCase().includes(query) || entry.label.toLocaleLowerCase().includes(query));
+      if (query && !subject.toLocaleLowerCase().includes(query) && !visible.length) return;
+      const card = el("section", "topic-subject-card");
+      card.append(el("h2", "topic-subject-heading", subject));
+      visible.forEach(entry => {
+        const matching = questions.filter(q => {
+          const tags = q.topics && q.topics.length ? q.topics : q.topic ? [q.topic] : [];
+          return tags.some(tag => entry.tags.includes(tag));
+        });
+        const item = btn("→ " + entry.label + " (" + matching.length + ")", "topic-card-topic", () => begin(shuffle(matching), false), matching.length === 0);
+        if (!matching.length) item.title = "No verified APSSB practice questions are tagged to this topic yet.";
+        card.append(item);
+      });
+      grid.append(card);
+    });
+    if (!grid.children.length) grid.append(el("p", "topic-card-empty", "No subjects or topics match this search."));
+  };
+  search.addEventListener("input", draw);
+  draw();
+  app.append(search, grid);
 }
 
 function syllabus() {
@@ -519,7 +713,7 @@ function apssbPyqMap() {
     app.append(section);
   });
 }
-const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPapers, apssbIndiaMap, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
+const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPractice, apssbPapers, apssbIndiaMap, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
