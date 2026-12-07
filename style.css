@@ -513,3 +513,32 @@ select {
 .pyq-map-detail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .pyq-map-detail .review-question { margin: 0; font-size: .9rem; line-height: 1.45; }
 .pyq-map-source { flex: none; font-size: .82rem; }
+
+/* APSSB India map */
+.india-map-panel { margin-top: 22px; padding: clamp(15px, 2.5vw, 25px); border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.india-map-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+.india-map-head h2 { margin: 0; color: var(--ink); font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.india-map-kicker { margin: 0 0 5px; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.india-map-intro { margin: 7px 0 0; color: var(--mute); font-size: .9rem; }
+.india-map-select-label { display: grid; gap: 5px; min-width: min(270px, 100%); color: var(--mute); font-size: .78rem; font-weight: 700; }
+.india-map-select-label select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); }
+.india-map-canvas { display: grid; place-items: center; width: 100%; min-height: 420px; height: clamp(420px, 58vw, 610px); overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #f6f9fe; }
+.india-map-svg { display: block; width: 100%; height: 100%; }
+.india-map-shape { fill: #e5edf8; stroke: #fff; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .16s ease, stroke .16s ease; }
+.india-map-shape:hover { fill: #cbdcf5; stroke: #5578ad; stroke-width: 1.7; }
+.india-map-shape.selected { fill: #79a8e8; stroke: #174f9d; stroke-width: 2; }
+.india-map-shape:focus-visible { outline: none; stroke: #123d77; stroke-width: 3; }
+.india-map-capital { fill: #16345c; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.india-map-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 11px; color: var(--mute); font-size: .86rem; }
+.india-map-legend { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.india-map-legend i { width: 9px; height: 9px; border-radius: 50%; background: #16345c; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #16345c; }
+.india-map-status { margin: 0; text-align: right; }
+.india-map-note { margin: 10px 0 0; color: var(--mute); font-size: .72rem; }
+@media (max-width: 650px) {
+  .india-map-head { align-items: stretch; flex-direction: column; gap: 12px; }
+  .india-map-select-label { min-width: 0; }
+  .india-map-canvas { min-height: 430px; height: 68vh; max-height: 570px; }
+  .india-map-footer { align-items: flex-start; flex-direction: column; }
+  .india-map-status { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .india-map-shape { transition: none; } }
