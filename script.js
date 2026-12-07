@@ -22,7 +22,49 @@ const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const btn = (text, cls, fn, off) => { const b = el("button", cls, text); b.onclick = fn; b.disabled = !!off; return b; };
 
 let P = null;
-let page = "practice", openSubj = new Set(), sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
+let page = "chooser", openSubj = new Set(), sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(["APPSC"]), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
+
+function chooser() {
+  clearInterval(timer); S = null; P = null; app.replaceChildren();
+  const hero = el("header", "exam-home-hero", null, [
+    el("div", "brand-mark", "AP"), el("p", "eyebrow", "APQUIZ · ARUNACHAL PRADESH"),
+    el("h1", 0, "Choose your exam"), el("p", "sub", "Select the examination you are preparing for.")
+  ]);
+  const cards = el("div", "exam-choice-grid");
+  const makeCard = (title, subtitle, action) => {
+    const b = btn("", "exam-choice-card", action);
+    b.append(el("span", "exam-choice-icon", title === "APPSC" ? "✦" : "▣"),
+      el("span", "exam-choice-copy", null, [el("strong", 0, title), el("small", 0, subtitle), el("span", "exam-choice-tag", "Explore preparation")]),
+      el("span", "exam-choice-arrow", "›"));
+    return b;
+  };
+  cards.append(makeCard("APPSC", "Arunachal Pradesh Public Service Commission", () => { page = "appsc"; route(); }),
+    makeCard("APSSB", "Arunachal Pradesh Staff Selection Board", () => { page = "apssb"; route(); }));
+  app.append(hero, cards, el("p", "exam-home-foot", "One platform · Dedicated preparation spaces"));
+}
+
+function appscHome() {
+  clearInterval(timer); S = null; P = null; app.replaceChildren();
+  const hero = el("header", "exam-section-hero", null, [
+    el("p", "eyebrow", "ARUNACHAL PRADESH PUBLIC SERVICE COMMISSION"),
+    el("h1", 0, "APPSC Preparation"),
+    el("p", "sub", "Syllabus, previous-year papers, practice and study resources in one place.")
+  ]);
+  const cards = el("div", "exam-section-grid");
+  const add = (title, desc, label, action) => {
+    const b = btn("", "exam-section-card", action);
+    b.append(el("span", "exam-choice-tag", label), el("strong", 0, title),
+      el("span", "sub", desc), el("span", "exam-section-open", "Open section →"));
+    cards.append(b);
+  };
+  add("Syllabus", "Browse the APPSC syllabus and track completed topics.", "PLAN", () => { page = "syllabus"; route(); });
+  add("Previous-year papers", "Open available APPSC papers and answer review.", "PYQ", () => { page = "pyq"; route(); });
+  add("Topic-wise practice", "Practise questions by subject and topic.", "PRACTICE", () => { page = "practice"; cfg.src = "all"; route(); });
+  add("Mock tests", "Build a timed practice test from the available question bank.", "TEST", () => { page = "practice"; cfg.src = "all"; route(); });
+  add("NCERT preparation", "Practise NCERT questions by class and subject.", "NCERT", () => { page = "ncert"; cfg.src = "ncert"; route(); });
+  add("Study materials", "Access official notifications, papers and reference resources.", "RESOURCES", () => { page = "materials"; route(); });
+  app.append(hero, navBar(), cards);
+}
 
 function home() {
   clearInterval(timer); S = null; app.replaceChildren();
@@ -63,8 +105,8 @@ function home() {
     brand,
     el("div", "portal-intro", null, [
       el("p", "eyebrow", "LEARN · PRACTISE · PROGRESS"),
-      el("h1", 0, "Arunachal Examination Portal"),
-      el("p", "sub", "A focused preparation space for APPSC and UPSC aspirants.")
+      el("h1", 0, "APPSC Preparation"),
+      el("p", "sub", "A focused preparation space for Arunachal Pradesh Civil Services aspirants.")
     ]),
     el("div", "portal-count", null, [el("strong", 0, String(bank.length)), el("span", 0, "QUESTIONS IN BANK")])
   ]);
@@ -77,7 +119,6 @@ function home() {
     app.replaceChildren(main);
     return;
   }
-  chipRow("Exam (none selected means both)", ["UPSC", "APPSC"], examSel, x => x);
   if (src === "ncert") chipRow("Class (none selected means all)", classes, selC, c => "Class " + c);
   chipRow("Subjects (none selected means all)", subjects, sel, s => s);
   if (topics.length) chipRow("Topics", topics, topicSel, t => t);
@@ -268,10 +309,14 @@ function reviewPaper() {
 
 function navBar() {
   const t = el("div", "tabs");
-  const home = btn("← Home", "tab nav-home", () => { page = "practice"; route(); });
-  home.setAttribute("aria-label", "Return to Practice home");
+  const home = btn("← Exams", "tab nav-home", () => { page = "chooser"; route(); });
+  home.setAttribute("aria-label", "Return to exam selection");
   t.append(home);
-  [["practice", "Practice"], ["paper", "2024 Paper I"], ["apssb", "APSSB"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"]].forEach(([k, n]) => { const b = el("button", "tab" + (page === k ? " on" : ""), n); b.onclick = () => { page = k; route(); }; t.append(b); });
+  [["appsc", "APPSC Home"], ["practice", "Practice"], ["paper", "2024 Paper I"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"], ["ncert", "NCERT"]].forEach(([k, n]) => {
+    const b = el("button", "tab" + (page === k ? " on" : ""), n);
+    b.onclick = () => { page = k; if (k === "ncert") cfg.src = "ncert"; if (k === "practice") cfg.src = "all"; route(); };
+    t.append(b);
+  });
   return t;
 }
 
@@ -281,9 +326,9 @@ function apssb() {
     el("header", "apssb-hero", null, [
       el("div", "apssb-kicker", "ARUNACHAL PRADESH STAFF SELECTION BOARD"),
       el("h1", 0, "APSSB Preparation"),
-      el("p", "sub", "A dedicated space for APSSB previous-year papers, topic-wise practice and mock examinations.")
+      el("p", "sub", "A dedicated space for APSSB syllabus, previous-year papers, topic-wise practice and mock examinations.")
     ]),
-    navBar()
+    btn("← Choose exam", "tab nav-home", () => { page = "chooser"; route(); })
   );
 
   const stats = el("div", "apssb-stats", null, [
@@ -294,10 +339,11 @@ function apssb() {
   app.append(stats);
 
   const sections = [
+    ["Syllabus", "Browse the APSSB exam syllabus and track completed topics.", "Syllabus"],
     ["Previous-year papers", "Attempt complete APSSB papers year by year, with answer review and score calculation.", "Paper library"],
     ["Topic-wise practice", "Practise questions by subject and topic, with instant feedback and explanations.", "Question bank"],
     ["Mock examinations", "Take timed tests, move between questions, submit and review your performance.", "Mock tests"],
-    ["Study materials", "Keep official notifications, syllabi and reference PDFs together in one place.", "Materials"]
+    ["Study materials", "Keep official notifications and reference PDFs together in one place.", "Materials"]
   ];
   const grid = el("div", "apssb-grid");
   sections.forEach(([title, desc, tag]) => {
@@ -321,7 +367,7 @@ function syllabus() {
   clearInterval(timer);
   app.replaceChildren(el("h1", 0, "Syllabus"), el("p", "sub", "Tick topics as you finish them. Progress is saved in this browser."), navBar());
   const subjects = new Set(bank.map(q => q.subject));
-  SYLLABUS.forEach(sec => {
+  SYLLABUS.filter(sec => sec.exam === "APPSC").forEach(sec => {
     const keyOf = t => `${sec.exam}|${sec.paper}|${t}`;
     const h = el("h2"), upd = () => { h.textContent = `${sec.exam} \u00b7 ${sec.paper} (${sec.items.filter(([, t]) => store.syl[keyOf(t)]).length}/${sec.items.length} done)`; };
     upd(); app.append(h);
@@ -339,14 +385,14 @@ function materials() {
   clearInterval(timer);
   app.replaceChildren(el("h1", 0, "Study materials"), el("p", "sub", "Add your own links in materials.js."), navBar());
   const groups = {};
-  MATERIALS.forEach(m => (groups[m[0]] = groups[m[0]] || []).push(m));
+  MATERIALS.filter(m => m[0] === "APPSC" || m[0] === "NCERT").forEach(m => (groups[m[0]] = groups[m[0]] || []).push(m));
   Object.entries(groups).forEach(([g, list]) => {
     app.append(el("h2", 0, g));
     list.forEach(([, title, url, note]) => { const local = !/^https?:/.test(url), a = el("a", "link", local ? `${title} (PDF, download)` : title); a.href = url; if (local) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; } app.append(a); if (note) app.append(el("p", "sub", note)); });
   });
 }
 
-const route = () => ({ practice: home, paper: paperHome, apssb, pyq: home, syllabus, materials })[page]();
+const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
