@@ -337,7 +337,7 @@ function apssb() {
     el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Mock tests ready")])
   ]);
   app.append(stats);
-  app.append(btn("Open APSSB PYQ Map · 200 questions", "btn", () => { page = "apssb-pyq-map"; route(); }));
+  app.append(btn("Open APSSB PYQ Map · 200 questions", "btn", () => { page = "apssbPyqMap"; route(); }));
 
   const sections = [
     ["Syllabus", "Browse the APSSB exam syllabus and track completed topics.", "Syllabus"],
