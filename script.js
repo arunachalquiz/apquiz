@@ -347,6 +347,7 @@ function apssb() {
   const sections = [
     ["Syllabus", "Browse the APSSB exam syllabus and track completed topics.", "Syllabus"],
     ["Previous-year papers", "Browse official APSSB previous-year question papers as PDFs.", "PDF library"],
+    ["India Map", "Explore state and union territory boundaries and capitals.", "Geography"],
     ["Topic-wise practice", "Practise questions by subject and topic, with instant feedback and explanations.", "Question bank"],
     ["Mock examinations", "Take timed tests, move between questions, submit and review your performance.", "Mock tests"],
     ["Study materials", "Keep official notifications and reference PDFs together in one place.", "Materials"]
@@ -354,13 +355,18 @@ function apssb() {
   const grid = el("div", "apssb-grid");
   sections.forEach(([title, desc, tag]) => {
     const isPaperLibrary = title === "Previous-year papers";
+    const isIndiaMap = title === "India Map";
+    const status = isPaperLibrary
+      ? (apssbPaperFiles().length + " PDF" + (apssbPaperFiles().length === 1 ? "" : "s") + " available")
+      : isIndiaMap ? "Interactive reference" : "Ready for source content";
     const card = el("section", "apssb-card", null, [
       el("span", "apssb-tag", tag),
       el("h2", 0, title),
       el("p", "sub", desc),
-      el("span", "apssb-status", isPaperLibrary ? (apssbPaperFiles().length + " PDF" + (apssbPaperFiles().length === 1 ? "" : "s") + " available") : "Ready for source content")
+      el("span", "apssb-status", status)
     ]);
     if (isPaperLibrary) card.append(btn("View question-paper PDFs", "btn alt", () => { page = "apssbPapers"; route(); }));
+    if (isIndiaMap) card.append(btn("Explore India map", "btn alt", () => { page = "apssbIndiaMap"; route(); }));
     grid.append(card);
   });
   app.append(grid);
@@ -399,6 +405,17 @@ function materials() {
     app.append(el("h2", 0, g));
     list.forEach(([, title, url, note]) => { const local = !/^https?:/.test(url), a = el("a", "link", local ? `${title} (PDF, download)` : title); a.href = url; if (local) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; } app.append(a); if (note) app.append(el("p", "sub", note)); });
   });
+}
+
+function apssbIndiaMap() {
+  clearInterval(timer); S = null; P = null;
+  app.replaceChildren(
+    el("h1", 0, "APSSB India Map"),
+    el("p", "sub", "Explore state and union territory boundaries and capitals."),
+    btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); })
+  );
+  if (typeof window.renderIndiaMap === "function") window.renderIndiaMap(app);
+  else app.append(el("p", "exp", "The India map could not be loaded. Refresh the page and try again."));
 }
 
 function apssbPapers() {
@@ -500,7 +517,7 @@ function apssbPyqMap() {
     app.append(section);
   });
 }
-const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPapers, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
+const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPapers, apssbIndiaMap, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
 
 function begin(pool, mock) {
   if (!pool.length) return;
