@@ -119,7 +119,7 @@ const PYQ_ANALYSIS_ADDITIONAL = [{
   paper: "CGLE",
   year: 2026,
   set: "A",
-  source: "",
+  source: "CGLE_2026_answer_key_and_QP_20260921_110845.pdf",
   questions: [
     [1, "General Awareness", "History", ["Indus Valley Civilization"], "Ancient port of the Indus Civilization", 2],
     [2, "General Awareness", "History", ["Ancient India"], "Founder of the Haryanka dynasty", 2],
