@@ -162,6 +162,40 @@ const APSSB_PRACTICE_TOPICS = {
   ]
 };
 
+APSSB_PRACTICE_TOPICS.History = [
+  { label: "Ancient India", tags: ["Ancient"] },
+  { label: "Medieval India", tags: ["Medieval"] },
+  { label: "Modern India", tags: ["Modern"] },
+  { label: "World history", tags: ["World"] }
+];
+APSSB_PRACTICE_TOPICS.Geography = [
+  { label: "Indian geography", tags: ["Indian Geography"] }
+];
+APSSB_PRACTICE_TOPICS["Arunachal Pradesh GK"] = [
+  { label: "Arunachal Pradesh culture and festivals", tags: ["Arunachal Pradesh Culture"] },
+  { label: "Arunachal Pradesh geography", tags: ["Arunachal Pradesh Geography"] },
+  { label: "State polity and institutions", tags: ["Arunachal Pradesh and Northeast Polity"] }
+];
+APSSB_PRACTICE_TOPICS.Environment = [
+  { label: "Biodiversity and conservation", tags: ["Biodiversity", "Conservation"] },
+  { label: "Climate change", tags: ["Climate Change"] },
+  { label: "Ozone layer", tags: ["Ozone Layer"] }
+];
+APSSB_PRACTICE_TOPICS.Science = [
+  { label: "General science and physics", tags: ["General Science", "Physics"] },
+  { label: "Chemistry", tags: ["Chemistry"] },
+  { label: "Biology and the human body", tags: ["Biology", "Human Body"] }
+];
+APSSB_PRACTICE_TOPICS.Aptitude = [
+  { label: "Percentages", tags: ["Percentages"] },
+  { label: "Ratio and proportion", tags: ["Ratio & Proportion"] },
+  { label: "Averages", tags: ["Averages"] },
+  { label: "Time and work", tags: ["Time & Work"] },
+  { label: "Time, speed and distance", tags: ["Time, Speed & Distance"] },
+  { label: "Number patterns", tags: ["Number Patterns"] },
+  { label: "Interest", tags: ["Interest"] }
+];
+
 if (APPSCCE_2024_QUESTIONS.length !== 100 || APPSCCE_2024_QUESTIONS.some(q => APPSCCE_2024_SET_A_KEY[q.n] !== q.answer)) {
   console.error("APPSCCE 2024 paper data does not match the official Set A answer key.");
 }
@@ -171,35 +205,56 @@ const el = (t, c, x, kids = []) => { const e = document.createElement(t); if (c)
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const btn = (text, cls, fn, off) => { const b = el("button", cls, text); b.onclick = fn; b.disabled = !!off; return b; };
+const examBank = exam => bank.filter(q => !q.exam || q.exam === exam);
+const taggedTopicQuestions = (questions, tags) => questions.filter(q => {
+  const qtags = q.topics && q.topics.length ? q.topics : q.topic ? [q.topic] : [];
+  return qtags.some(tag => tags.includes(tag));
+});
 
 let P = null;
-let page = "chooser", openSubj = new Set(), sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(["APPSC"]), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
+let page = "chooser", materialsReturnPage = "appsc", openSubj = new Set(), sel = new Set(), selC = new Set(), topicSel = new Set(), examSel = new Set(["APPSC"]), yearSel = new Set(), cfg = { src: "all", n: 10, neg: 1 / 3 }, S = null, timer = null;
 
 function chooser() {
   clearInterval(timer); S = null; P = null; app.replaceChildren();
   const hero = el("header", "exam-home-hero", null, [
-    el("div", "brand-mark", "AP"), el("p", "eyebrow", "APQUIZ · ARUNACHAL PRADESH"),
-    el("h1", 0, "Choose your exam"), el("p", "sub", "Select the examination you are preparing for.")
+    el("div", "brand-mark", "AP"), el("p", "eyebrow", "YOUR ARUNACHAL PRADESH EXAM STUDY DESK"),
+    el("h1", 0, "Prepare with purpose"), el("p", "sub", "Choose an exam space to study, practise and track your progress.")
+  ]);
+  const shared = examBank("APPSC").length;
+  const figures = el("div", "home-highlights", null, [
+    el("div", "home-highlight", null, [el("strong", 0, String(shared)), el("span", 0, "original practice questions")]),
+    el("div", "home-highlight", null, [el("strong", 0, "100"), el("span", 0, "official APPSC 2024 paper questions")]),
+    el("div", "home-highlight", null, [el("strong", 0, "Free"), el("span", 0, "progress saved on this device")])
   ]);
   const cards = el("div", "exam-choice-grid");
   const makeCard = (title, subtitle, action) => {
     const b = btn("", "exam-choice-card", action);
     b.append(el("span", "exam-choice-icon", title === "APPSC" ? "✦" : "▣"),
-      el("span", "exam-choice-copy", null, [el("strong", 0, title), el("small", 0, subtitle), el("span", "exam-choice-tag", "Explore preparation")]),
+      el("span", "exam-choice-copy", null, [el("strong", 0, title), el("small", 0, subtitle), el("span", "exam-choice-tag", title === "APPSC" ? `${shared} practice questions · 2024 official paper` : "Shared practice · APSSB practice · official paper links")]),
       el("span", "exam-choice-arrow", "›"));
     return b;
   };
   cards.append(makeCard("APPSC", "Arunachal Pradesh Public Service Commission", () => { page = "appsc"; route(); }),
     makeCard("APSSB", "Arunachal Pradesh Staff Selection Board", () => { page = "apssb"; route(); }));
-  app.append(hero, cards, el("p", "exam-home-foot", "One platform · Dedicated preparation spaces"));
+  app.append(hero, figures, cards, el("p", "exam-home-foot", "Original practice is kept separate from official past papers. Your progress stays in this browser."));
 }
 
 function appscHome() {
   clearInterval(timer); S = null; P = null; app.replaceChildren();
+  const questionCount = examBank("APPSC").length;
   const hero = el("header", "exam-section-hero", null, [
+    el("div", "portal-brand", null, [
+      el("div", "brand-mark", "AP"),
+      el("div", "brand-copy", null, [el("strong", 0, "APQUIZ"), el("span", 0, "APPSC STUDY SPACE")])
+    ]),
     el("p", "eyebrow", "ARUNACHAL PRADESH PUBLIC SERVICE COMMISSION"),
     el("h1", 0, "APPSC Preparation"),
-    el("p", "sub", "Syllabus, previous-year papers, practice and study resources in one place.")
+    el("p", "sub", "A practical study desk for syllabus planning, original practice and the official 2024 prelims paper.")
+  ]);
+  const metrics = el("div", "dashboard-metrics", null, [
+    el("div", "dashboard-metric", null, [el("strong", 0, String(questionCount)), el("span", 0, "practice questions")]),
+    el("div", "dashboard-metric", null, [el("strong", 0, "100"), el("span", 0, "official 2024 paper questions")]),
+    el("div", "dashboard-metric", null, [el("strong", 0, "On device"), el("span", 0, "private progress tracking")])
   ]);
   const cards = el("div", "exam-section-grid");
   const add = (title, desc, label, action) => {
@@ -208,13 +263,13 @@ function appscHome() {
       el("span", "sub", desc), el("span", "exam-section-open", "Open section →"));
     cards.append(b);
   };
-  add("Syllabus", "Browse the APPSC syllabus and track completed topics.", "PLAN", () => { page = "syllabus"; route(); });
-  add("Previous-year papers", "Open available APPSC papers and answer review.", "PYQ", () => { page = "pyq"; route(); });
-  add("Topic-wise practice", "Practise questions by subject and topic.", "PRACTICE", () => { page = "practice"; cfg.src = "all"; route(); });
-  add("Mock tests", "Build a timed practice test from the available question bank.", "TEST", () => { page = "practice"; cfg.src = "all"; route(); });
-  add("NCERT preparation", "Practise NCERT questions by class and subject.", "NCERT", () => { page = "ncert"; cfg.src = "ncert"; route(); });
-  add("Study materials", "Access official notifications, papers and reference resources.", "RESOURCES", () => { page = "materials"; route(); });
-  app.append(hero, navBar(), cards);
+  add("Syllabus & study plan", "Track the available outline; confirm the complete, current syllabus in APPSC notifications.", "PLAN", () => { page = "syllabus"; route(); });
+  add("Official past papers", "Practise the 2024 official Set A paper and open its original PDF.", "OFFICIAL PYQ", () => { page = "pyq"; route(); });
+  add("Topic-wise practice", "Filter original questions by subject and topic, then review explanations.", "PRACTICE", () => { page = "practice"; cfg.src = "all"; route(); });
+  add("Timed mock tests", "Build 20-, 50- or 100-question mocks from the live question bank.", "MOCK TEST", () => { page = "practice"; cfg.src = "all"; route(); });
+  add("NCERT practice", "Review tagged NCERT questions by class and subject.", "NCERT", () => { page = "ncert"; cfg.src = "ncert"; route(); });
+  add("Study materials", "Open official notifications, textbooks and government reference sources.", "RESOURCES", () => { materialsReturnPage = "appsc"; page = "materials"; route(); });
+  app.append(hero, navBar(), metrics, cards);
 }
 
 function home() {
@@ -259,7 +314,7 @@ function home() {
       el("h1", 0, "APPSC Preparation"),
       el("p", "sub", "A focused preparation space for Arunachal Pradesh Civil Services aspirants.")
     ]),
-    el("div", "portal-count", null, [el("strong", 0, String(bank.length)), el("span", 0, "QUESTIONS IN BANK")])
+    el("div", "portal-count", null, [el("strong", 0, String(pool.length)), el("span", 0, "QUESTIONS AVAILABLE")])
   ]);
   app.append(hero, navBar());
   if (!pyq) app.append(paperCard());
@@ -275,7 +330,7 @@ function home() {
   if (topics.length) chipRow("Topics", topics, topicSel, t => t);
   if (years.length) chipRow("Past-year questions", years, yearSel, y => y);
   app.append(filters);
-  const msg = el("p", "bad"), missed = bank.filter(q => store.miss[q.id]), marked = bank.filter(q => store.bm[q.id]);
+  const msg = el("p", "bad"), missed = pool.filter(q => store.miss[q.id]), marked = pool.filter(q => store.bm[q.id]);
   const run = (n, mock) => pool.length ? begin(shuffle(pool).slice(0, n), mock) : msg.textContent = "No questions match these filters.";
   const practicePanel = el("section", "practice-panel", null, [
     el("div", "section-heading", null, [
@@ -293,7 +348,7 @@ function home() {
     ]),
     el("div", "mock-row", null, [
       el("div", 0, null, [el("strong", 0, "Timed mock test"), el("span", "section-note", "72 seconds per question · choose a test length")]),
-      el("div", "mock-actions", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true))))
+      el("div", "mock-actions", null, [20, 50, 100].map(n => btn(`${n} questions`, "btn alt", () => run(n, true), pool.length < n)))
     ]),
     msg
   ]);
@@ -338,6 +393,45 @@ function paperCard() {
   actions.append(download, btn("Start Practice", "btn", () => { page = "paper"; paperHome(); }));
   card.append(actions);
   return card;
+}
+
+function pyqLibrary() {
+  clearInterval(timer); S = null; P = null;
+  app.replaceChildren(
+    el("h1", 0, "Official Past Papers"),
+    el("p", "sub", "Use source-linked exam papers as PYQs. The regular practice bank contains original questions and is not presented as past-year content."),
+    navBar()
+  );
+  const appsc = el("section", "paper-card", null, [
+    el("div", "section-heading", null, [
+      el("div", 0, "APPSCCE PRELIMS 2024 · PAPER I · SET A"),
+      el("p", "section-note", "Official APPSC question booklet · 100 questions · 200 marks · final Set A key")
+    ])
+  ]);
+  const appscActions = el("div", "paper-actions");
+  const appscDownload = el("a", "btn alt", "Open official APPSC PDF");
+  appscDownload.href = APPSCCE_2024_PAPER_META.officialPdf;
+  appscDownload.target = "_blank"; appscDownload.rel = "noopener";
+  appscActions.append(appscDownload, btn("Practise all 100 questions", "btn", () => { page = "paper"; paperHome(); }));
+  appsc.append(appscActions, el("p", "section-note", "The site uses the official final Set A answer key for scoring. Supplementary explanations are incomplete."));
+  app.append(appsc);
+
+  const apssbPapers = apssbPaperFiles();
+  const section = el("section", "official-papers");
+  section.append(el("h2", 0, "APSSB source-linked papers"));
+  if (!apssbPapers.length) section.append(el("p", "exp", "No official APSSB paper link is currently available."));
+  apssbPapers.forEach(paper => {
+    const card = el("article", "material-card", null, [
+      el("strong", 0, `${paper.paper} ${paper.year}${paper.set ? " · Set " + paper.set : ""}`),
+      el("p", "sub", `${paper.questions.length} topic summaries linked to the official PDF. This map is not a full transcription or answer key.`)
+    ]);
+    const link = el("a", "btn alt", "Open official APSSB PDF");
+    link.href = paper.source; link.target = "_blank"; link.rel = "noopener";
+    card.append(link);
+    section.append(card);
+  });
+  section.append(btn("Browse the APSSB topic map", "btn alt", () => { page = "apssbPyqMap"; route(); }));
+  app.append(section, el("p", "exp", "A source-less APSSB analysis and a current-affairs entry that conflicts with the stated paper date are not included in the public map. Verify the original PDF before relying on any topic summary."));
 }
 
 function paperHome() {
@@ -463,9 +557,9 @@ function navBar() {
   const home = btn("← Exams", "tab nav-home", () => { page = "chooser"; route(); });
   home.setAttribute("aria-label", "Return to exam selection");
   t.append(home);
-  [["appsc", "APPSC Home"], ["practice", "Practice"], ["paper", "2024 Paper I"], ["pyq", "PYQ"], ["syllabus", "Syllabus"], ["materials", "Materials"], ["ncert", "NCERT"]].forEach(([k, n]) => {
+  [["appsc", "APPSC Home"], ["practice", "Practice"], ["paper", "2024 Paper I"], ["pyq", "Official papers"], ["syllabus", "Syllabus"], ["materials", "Materials"], ["ncert", "NCERT"]].forEach(([k, n]) => {
     const b = el("button", "tab" + (page === k ? " on" : ""), n);
-    b.onclick = () => { page = k; if (k === "ncert") cfg.src = "ncert"; if (k === "practice") cfg.src = "all"; route(); };
+    b.onclick = () => { page = k; if (k === "materials") materialsReturnPage = "appsc"; if (k === "ncert") cfg.src = "ncert"; if (k === "practice") cfg.src = "all"; route(); };
     t.append(b);
   });
   return t;
@@ -476,31 +570,46 @@ function apssbPaperFiles() {
     .filter(paper => paper.exam === "APSSB" && paper.source);
 }
 
+function apssbNav() {
+  const nav = el("nav", "apssb-nav", null, [
+    btn("APSSB home", "tab" + (page === "apssb" ? " on" : ""), () => { page = "apssb"; route(); }),
+    btn("Study roadmap", "tab" + (page === "apssbRoadmap" ? " on" : ""), () => { page = "apssbRoadmap"; route(); }),
+    btn("Topic practice", "tab" + (page === "apssbPractice" ? " on" : ""), () => { page = "apssbPractice"; route(); }),
+    btn("Mock tests", "tab" + (page === "apssbMocks" ? " on" : ""), () => { page = "apssbMocks"; route(); }),
+    btn("Official papers", "tab" + (page === "apssbPapers" || page === "apssbPyqMap" ? " on" : ""), () => { page = "apssbPapers"; route(); }),
+    btn("PYQ topic map", "tab" + (page === "apssbPyqMap" ? " on" : ""), () => { page = "apssbPyqMap"; route(); }),
+    btn("India map", "tab" + (page === "apssbIndiaMap" ? " on" : ""), () => { page = "apssbIndiaMap"; route(); }),
+    btn("Materials", "tab" + (page === "materials" ? " on" : ""), () => { materialsReturnPage = "apssb"; page = "materials"; route(); }),
+    btn("← Exams", "tab nav-home", () => { page = "chooser"; route(); })
+  ]);
+  nav.setAttribute("aria-label", "APSSB sections");
+  return nav;
+}
+
 function apssb() {
   clearInterval(timer); S = null; P = null;
+  const available = examBank("APSSB"), papers = apssbPaperFiles();
   app.replaceChildren(
     el("header", "apssb-hero", null, [
       el("div", "apssb-kicker", "ARUNACHAL PRADESH STAFF SELECTION BOARD"),
       el("h1", 0, "APSSB Preparation"),
-      el("p", "sub", "A dedicated space for APSSB syllabus, previous-year papers, topic-wise practice and mock examinations.")
-    ]),
-    btn("← Choose exam", "tab nav-home", () => { page = "chooser"; route(); })
+      el("p", "sub", "Build exam-ready knowledge with original practice, a source-linked paper library and a focused topic roadmap.")
+    ])
   );
 
   const stats = el("div", "apssb-stats", null, [
-    el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Papers added")]),
-    el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Questions available")]),
-    el("div", "apssb-stat", null, [el("strong", 0, "0"), el("span", 0, "Mock tests ready")])
+    el("div", "apssb-stat", null, [el("strong", 0, String(papers.length)), el("span", 0, "official paper links")]),
+    el("div", "apssb-stat", null, [el("strong", 0, String(available.length)), el("span", 0, "shared + APSSB practice questions")]),
+    el("div", "apssb-stat", null, [el("strong", 0, String([20, 50, 100].filter(n => available.length >= n).length)), el("span", 0, "timed mock lengths available")])
   ]);
-  app.append(stats);
-  app.append(btn("Open APSSB PYQ Map · 200 questions", "btn", () => { page = "apssbPyqMap"; route(); }));
+  app.append(apssbNav(), stats);
 
   const sections = [
-    ["Syllabus", "Browse the APSSB exam syllabus and track completed topics.", "Syllabus"],
+    ["Study roadmap", "Use a topic guide to focus study; always check the latest post-specific official notification.", "STUDY PLAN"],
     ["Previous-year papers", "Browse official APSSB previous-year question papers as PDFs.", "PDF library"],
     ["India Map", "Explore state and union territory boundaries and capitals.", "Geography"],
     ["Topic-wise practice", "Practise questions by subject and topic, with instant feedback and explanations.", "Question bank"],
-    ["Mock examinations", "Take timed tests, move between questions, submit and review your performance.", "Mock tests"],
+    ["Mock examinations", "Take timed 20-, 50- or 100-question tests and review missed questions.", "MOCK TESTS"],
     ["Study materials", "Keep official notifications and reference PDFs together in one place.", "Materials"]
   ];
   const grid = el("div", "apssb-grid");
@@ -508,9 +617,14 @@ function apssb() {
     const isPaperLibrary = title === "Previous-year papers";
     const isIndiaMap = title === "India Map";
     const isTopicPractice = title === "Topic-wise practice";
+    const isRoadmap = title === "Study roadmap";
+    const isMock = title === "Mock examinations";
     const status = isPaperLibrary
-      ? (apssbPaperFiles().length + " PDF" + (apssbPaperFiles().length === 1 ? "" : "s") + " available")
-      : isIndiaMap ? "Interactive reference" : "Ready for source content";
+      ? (papers.length + " source-linked PDF" + (papers.length === 1 ? "" : "s"))
+      : isIndiaMap ? "Interactive reference"
+        : isTopicPractice ? `${available.length} questions across covered topics`
+          : isMock ? `${[20, 50, 100].filter(n => available.length >= n).join(", ") || "No"} question lengths ready`
+            : isRoadmap ? "Topic guide · verify the current official notice" : "Official reference links";
     const card = el("section", "apssb-card", null, [
       el("span", "apssb-tag", tag),
       el("h2", 0, title),
@@ -520,47 +634,46 @@ function apssb() {
     if (isPaperLibrary) card.append(btn("View question-paper PDFs", "btn alt", () => { page = "apssbPapers"; route(); }));
     if (isIndiaMap) card.append(btn("Explore India map", "btn alt", () => { page = "apssbIndiaMap"; route(); }));
     if (isTopicPractice) card.append(btn("Browse subject topics", "btn alt", () => { page = "apssbPractice"; route(); }));
+    if (isRoadmap) card.append(btn("Open study roadmap", "btn alt", () => { page = "apssbRoadmap"; route(); }));
+    if (isMock) card.append(btn("Build a timed mock", "btn alt", () => { page = "apssbMocks"; route(); }));
+    if (title === "Study materials") card.append(btn("Browse references", "btn alt", () => { materialsReturnPage = "apssb"; page = "materials"; route(); }));
     grid.append(card);
   });
   app.append(grid);
 
   app.append(el("section", "apssb-source", null, [
-    el("h2", 0, "Add official APSSB content"),
-    el("p", "sub", "Open Previous-year papers to browse the official PDFs currently available. Papers without a verified PDF link are not listed."),
-    el("p", "apssb-note", "Source-first workflow: question wording and options will be preserved from the uploaded papers; answer keys will be checked separately. No sample or invented questions are included.")
+    el("h2", 0, "Know what you're practising"),
+    el("p", "sub", "Practice questions are original study material, not claimed as past-year questions. Only paper links with an official source URL appear in the PYQ library."),
+    el("p", "apssb-note", "A topic roadmap is not a substitute for the latest APSSB notification for your post. One unsourced paper analysis and a date-conflicted current-affairs entry are withheld from the public PYQ map pending verification.")
   ]));
 }
 
 
 function apssbPractice() {
   clearInterval(timer); S = null; P = null;
-  const homeButton = btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); });
   app.replaceChildren(
     el("h1", 0, "APSSB Topic-wise Practice"),
-    el("p", "sub", "Choose a subject topic to practise. Counts include only questions tagged for APSSB."),
-    homeButton
+    el("p", "sub", "Browse original shared and APSSB-tagged practice questions. Counts are for material currently available, not an official syllabus checklist."),
+    apssbNav()
   );
   const search = el("input", "topic-practice-search");
   search.type = "search";
   search.placeholder = "Search subjects or topics";
   search.setAttribute("aria-label", "Search APSSB practice subjects or topics");
   const grid = el("div", "topic-card-grid");
-  const questions = bank.filter(q => q.exam === "APSSB");
+  const questions = examBank("APSSB");
   const draw = () => {
     grid.replaceChildren();
     const query = search.value.trim().toLocaleLowerCase();
     Object.entries(APSSB_PRACTICE_TOPICS).forEach(([subject, topics]) => {
       const visible = topics.filter(entry => !query || subject.toLocaleLowerCase().includes(query) || entry.label.toLocaleLowerCase().includes(query));
       if (query && !subject.toLocaleLowerCase().includes(query) && !visible.length) return;
+      const available = visible.map(entry => ({ entry, matching: taggedTopicQuestions(questions, entry.tags) })).filter(item => item.matching.length);
+      if (!available.length) return;
       const card = el("section", "topic-subject-card");
       card.append(el("h2", "topic-subject-heading", subject));
-      visible.forEach(entry => {
-        const matching = questions.filter(q => {
-          const tags = q.topics && q.topics.length ? q.topics : q.topic ? [q.topic] : [];
-          return tags.some(tag => entry.tags.includes(tag));
-        });
+      available.forEach(({ entry, matching }) => {
         const item = btn("→ " + entry.label + " (" + matching.length + ")", "topic-card-topic", () => begin(shuffle(matching), false), matching.length === 0);
-        if (!matching.length) item.title = "No verified APSSB practice questions are tagged to this topic yet.";
         card.append(item);
       });
       grid.append(card);
@@ -572,9 +685,73 @@ function apssbPractice() {
   app.append(search, grid);
 }
 
+function apssbRoadmap() {
+  clearInterval(timer); S = null; P = null;
+  app.replaceChildren(
+    el("h1", 0, "APSSB Study Roadmap"),
+    el("p", "sub", "A practical index of topics with questions available on this site. It is not an official or complete syllabus; confirm your post's current syllabus and exam scheme in APSSB notices."),
+    apssbNav()
+  );
+  const official = MATERIALS.find(item => item[0] === "APSSB");
+  if (official) {
+    const link = el("a", "btn alt", "Check official APSSB notices");
+    link.href = official[2]; link.target = "_blank"; link.rel = "noopener";
+    app.append(link);
+  }
+  const questions = examBank("APSSB"), grid = el("div", "topic-card-grid");
+  Object.entries(APSSB_PRACTICE_TOPICS).forEach(([subject, topics]) => {
+    const available = topics.map(entry => ({ entry, matching: taggedTopicQuestions(questions, entry.tags) })).filter(item => item.matching.length);
+    if (!available.length) return;
+    const card = el("section", "topic-subject-card");
+    card.append(el("h2", "topic-subject-heading", subject));
+    available.forEach(({ entry, matching }) => card.append(btn(
+      `${entry.label} · ${matching.length} ${matching.length === 1 ? "question" : "questions"}`,
+      "topic-card-topic",
+      () => begin(shuffle(matching), false, "apssbRoadmap")
+    )));
+    grid.append(card);
+  });
+  app.append(grid);
+}
+
+function apssbMocks() {
+  clearInterval(timer); S = null; P = null;
+  const questions = examBank("APSSB");
+  app.replaceChildren(
+    el("h1", 0, "APSSB Timed Mock Tests"),
+    el("p", "sub", "Each question has a 72-second timer. Answers, score and explanations appear after submission; your progress is stored only in this browser."),
+    apssbNav()
+  );
+  const panel = el("section", "practice-panel", null, [
+    el("div", "section-heading", null, [
+      el("div", 0, "CHOOSE A TEST LENGTH"),
+      el("p", "section-note", `${questions.length} original shared and APSSB-tagged questions are available to draw from.`)
+    ]),
+    el("div", "mock-actions", null, [20, 50, 100].map(n => btn(
+      `${n} questions`,
+      "btn",
+      () => begin(shuffle(questions).slice(0, n), true, "apssbMocks"),
+      questions.length < n
+    ))),
+    el("p", "section-note", "Tests are assembled from the available practice bank. They are not official APSSB papers.")
+  ]);
+  app.append(panel);
+}
+
 function syllabus() {
   clearInterval(timer);
-  app.replaceChildren(el("h1", 0, "Syllabus"), el("p", "sub", "Tick topics as you finish them. Progress is saved in this browser."), navBar());
+  app.replaceChildren(
+    el("h1", 0, "APPSC Syllabus Outline"),
+    el("p", "sub", "Tick topics as you study; progress is saved in this browser. This site contains a starter outline, not a complete transcription of the latest official syllabus."),
+    navBar()
+  );
+  const official = MATERIALS.find(item => item[0] === "APPSC" && item[1].includes("notifications"));
+  if (official) {
+    const note = el("p", "exp", "Before planning your attempt, confirm the full, current syllabus and scheme in the official APPSC notification.");
+    const link = el("a", "link", "Open APPSC notifications");
+    link.href = official[2]; link.target = "_blank"; link.rel = "noopener";
+    note.append(link); app.append(note);
+  }
   const subjects = new Set(bank.map(q => q.subject));
   SYLLABUS.filter(sec => sec.exam === "APPSC").forEach(sec => {
     const keyOf = t => `${sec.exam}|${sec.paper}|${t}`;
@@ -592,12 +769,25 @@ function syllabus() {
 
 function materials() {
   clearInterval(timer);
-  app.replaceChildren(el("h1", 0, "Study materials"), el("p", "sub", "Add your own links in materials.js."), navBar());
+  app.replaceChildren(
+    el("h1", 0, "Study Materials & Official References"),
+    el("p", "sub", "Primary sources and freely available references. Check the latest exam notification before relying on an older scheme or syllabus."),
+    materialsReturnPage === "apssb" ? apssbNav() : navBar()
+  );
   const groups = {};
-  MATERIALS.filter(m => m[0] === "APPSC" || m[0] === "NCERT").forEach(m => (groups[m[0]] = groups[m[0]] || []).push(m));
+  MATERIALS.forEach(m => (groups[m[0]] = groups[m[0]] || []).push(m));
   Object.entries(groups).forEach(([g, list]) => {
-    app.append(el("h2", 0, g));
-    list.forEach(([, title, url, note]) => { const local = !/^https?:/.test(url), a = el("a", "link", local ? `${title} (PDF, download)` : title); a.href = url; if (local) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; } app.append(a); if (note) app.append(el("p", "sub", note)); });
+    const section = el("section", "material-group");
+    section.append(el("h2", 0, g));
+    list.forEach(([, title, url, note]) => {
+      const local = !/^https?:/.test(url), a = el("a", "material-link", title);
+      a.href = url;
+      if (local) a.download = ""; else { a.target = "_blank"; a.rel = "noopener"; }
+      const card = el("article", "material-card", null, [a]);
+      if (note) card.append(el("p", "sub", note));
+      section.append(card);
+    });
+    app.append(section);
   });
 }
 
@@ -606,7 +796,7 @@ function apssbIndiaMap() {
   app.replaceChildren(
     el("h1", 0, "APSSB India Map"),
     el("p", "sub", "Explore state and union territory boundaries and capitals."),
-    btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); })
+    apssbNav()
   );
   if (typeof window.renderIndiaMap === "function") window.renderIndiaMap(app);
   else app.append(el("p", "exp", "The India map could not be loaded. Refresh the page and try again."));
@@ -617,11 +807,11 @@ function apssbPapers() {
   const papers = apssbPaperFiles();
   app.replaceChildren(
     el("h1", 0, "APSSB Previous-Year Papers"),
-    el("p", "sub", "Official APSSB question papers in PDF format."),
-    btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); })
+    el("p", "sub", "Official APSSB question-paper PDFs with source links. Analyses without a source link are not shown here."),
+    apssbNav()
   );
   const panel = el("section", "apssb-paper-list");
-  if (!papers.length) panel.append(el("p", "exp", "No APSSB question-paper PDFs have been added yet."));
+  if (!papers.length) panel.append(el("p", "exp", "No source-linked APSSB question-paper PDFs have been added yet."));
   papers.forEach(paper => {
     const card = el("article", "apssb-paper-card", null, [
       el("div", "apssb-paper-details", null, [
@@ -641,11 +831,15 @@ function apssbPapers() {
 
 function apssbPyqMap() {
   clearInterval(timer); S = null; P = null;
-  const papers = [PYQ_ANALYSIS, ...(typeof PYQ_ANALYSIS_ADDITIONAL === "undefined" ? [] : PYQ_ANALYSIS_ADDITIONAL)];
+  const papers = apssbPaperFiles();
   const total = papers.reduce((n, paper) => n + paper.questions.length, 0);
   const paperNames = papers.map(paper => paper.paper + " " + paper.year).join(" + ");
-  const homeButton = btn("← APSSB Home", "btn alt", () => { page = "apssb"; route(); });
-  app.replaceChildren(el("h1", 0, "APSSB PYQ Map"), el("p", "sub", paperNames + " · " + total + " questions"), homeButton);
+  app.replaceChildren(
+    el("h1", 0, "APSSB PYQ Topic Map"),
+    el("p", "sub", (paperNames || "No source-linked papers") + " · " + total + " mapped question summaries"),
+    apssbNav(),
+    el("p", "exp", "This is a topic index, not a transcription of the questions or an answer key. Source-less paper analysis is excluded. A current-affairs entry that conflicts with the paper's stated date is withheld pending source review.")
+  );
   const questions = papers.flatMap(paper => paper.questions.map(([questionNo, subject, topic, topics, summary, pdfPage]) => ({
     id: paper.exam + "|" + paper.paper + "|" + paper.year + "|" + questionNo,
     exam: paper.exam, paper: paper.paper, year: paper.year, set: paper.set,
@@ -713,14 +907,21 @@ function apssbPyqMap() {
     app.append(section);
   });
 }
-const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPractice, apssbPapers, apssbIndiaMap, apssbPyqMap: apssbPyqMap, pyq: home, syllabus, materials })[page]();
+const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, paper: paperHome, apssb, apssbPractice, apssbRoadmap, apssbMocks, apssbPapers, apssbIndiaMap, apssbPyqMap: apssbPyqMap, pyq: pyqLibrary, syllabus, materials })[page]();
 
-function begin(pool, mock) {
+function begin(pool, mock, returnPage = page) {
   if (!pool.length) return;
-  S = { pool: pool.map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) })), i: 0, ans: {}, rev: {}, mock, left: Math.ceil(pool.length * 72) };
+  S = { pool: pool.map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) })), i: 0, ans: {}, rev: {}, mock, left: Math.ceil(pool.length * 72), returnPage };
   clearInterval(timer);
   if (mock) timer = setInterval(() => { S.left--; const t = document.getElementById("t"); if (t) t.textContent = fmt(S.left); if (S.left <= 0) finish(); }, 1000);
   quiz();
+}
+
+function returnToQuizOrigin() {
+  if (!S) return;
+  clearInterval(timer);
+  const destination = S.returnPage || "appsc";
+  S = null; page = destination; route();
 }
 
 function record(q, ok) {
@@ -788,7 +989,7 @@ function quiz() {
   const nav = el("div", "row");
   if (S.mock) nav.append(btn("Previous", "btn alt", () => go(-1), S.i === 0), btn("Clear", "btn alt", () => { delete S.ans[S.i]; quiz(); }, a == null));
   if (!S.mock && a == null) nav.append(btn("Skip question", "btn alt", () => go(1)));
-  nav.append(btn(last ? (S.mock ? "Submit" : "See result") : "Next", "btn", () => go(1), !S.mock && !done), btn("Quit", "btn alt", () => confirm("Quit this test?") && home()));
+  nav.append(btn(last ? (S.mock ? "Submit" : "See result") : "Next", "btn", () => go(1), !S.mock && !done), btn("Quit", "btn alt", () => confirm("Quit this test?") && returnToQuizOrigin()));
   app.append(nav);
   if (S.mock) {
     const g = el("div", "grid");
@@ -810,8 +1011,11 @@ function finish() {
     el("p", "sub", `${c} correct, ${w} wrong, ${sk} skipped` + (S.mock ? ` (${c} out of ${S.pool.length}${cfg.neg ? `, minus ${+cfg.neg.toFixed(2)} per wrong answer` : ""})` : "")),
     el("h2", 0, "By subject"),
     el("table", "stats", null, Object.entries(by).map(([s, b]) => el("tr", 0, null, [el("td", 0, s), el("td", 0, `${b.c} / ${b.n}`)]))));
-  const retry = miss.map(i => S.pool[i]);
-  app.append(el("div", "row", null, [btn("Home", "btn", home), btn(`Retry mistakes (${retry.length})`, "btn alt", () => begin(retry, false), !retry.length)]));
+  const retry = miss.map(i => S.pool[i]), returnPage = S.returnPage;
+  app.append(el("div", "row", null, [
+    btn("Return to section", "btn", returnToQuizOrigin),
+    btn(`Retry mistakes (${retry.length})`, "btn alt", () => begin(retry, false, returnPage), !retry.length)
+  ]));
   if (miss.length) app.append(el("h2", 0, "Review"));
   miss.forEach(i => {
     const q = S.pool[i], a = S.ans[i];
