@@ -2,6 +2,8 @@
 
 APQuiz is a static, browser-based study site for APPSC and APSSB aspirants. It has no build step, backend, package install or account requirement.
 
+Timed mocks support question navigation, answer changes and mark-for-review flags; flagged items are collected in the result review.
+
 ## Run locally
 
 From this directory, run `python -m http.server 8000` and open `http://localhost:8000`. You can also open `index.html` directly, but a local web server is the more reliable way to load all data files.

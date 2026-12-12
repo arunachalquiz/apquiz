@@ -832,6 +832,20 @@ h1 { color: #173a32; }
 .paper-card .paper-actions { margin-top: 2px; }
 .pyq-map-subject { border-top-color: var(--line); }
 .review-status, .answer-status { font-variant-numeric: tabular-nums; }
+.review-flag {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #d5b979;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #70520c;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.review-flag:hover { background: #fff0c8; }
+.review-flag.on { border-style: dashed; background: #ffedbd; color: #5b4100; }
+.grid button.flag { border: 1px dashed #9b6b0c; background: #fff3d4; color: #644700; }
+.grid button.flag.cur { outline-color: #9b6b0c; }
 @media (max-width: 650px) {
   #app { padding: 16px 13px 28px; }
   .exam-home-hero { min-height: 250px; margin-top: 18px; padding: 26px 18px; border-radius: 19px; }

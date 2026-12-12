@@ -911,7 +911,7 @@ const route = () => ({ chooser, appsc: appscHome, practice: home, ncert: home, p
 
 function begin(pool, mock, returnPage = page) {
   if (!pool.length) return;
-  S = { pool: pool.map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) })), i: 0, ans: {}, rev: {}, mock, left: Math.ceil(pool.length * 72), returnPage };
+  S = { pool: pool.map(q => ({ ...q, opts: shuffle([q.answer, ...q.wrong]) })), i: 0, ans: {}, rev: {}, flagged: {}, mock, left: Math.ceil(pool.length * 72), returnPage };
   clearInterval(timer);
   if (mock) timer = setInterval(() => { S.left--; const t = document.getElementById("t"); if (t) t.textContent = fmt(S.left); if (S.left <= 0) finish(); }, 1000);
   quiz();
@@ -961,6 +961,15 @@ function quiz() {
   const head = el("div", "bar", null, [el("span", 0, `Question ${S.i + 1} of ${S.pool.length}`)]);
   if (S.mock) { const t = el("span", "timer", fmt(S.left)); t.id = "t"; head.append(t); } else head.append(el("span", 0, [q.cls && `Class ${q.cls}`, q.subject, q.topic, q.year && `${q.exam || ""} ${q.year}`.trim()].filter(Boolean).join(" \u00b7 ")));
   head.append(btn(store.bm[q.id] ? "\u2605 Saved" : "\u2606 Save", "star", () => { if (store.bm[q.id]) delete store.bm[q.id]; else store.bm[q.id] = 1; save(); quiz(); }));
+  if (S.mock) {
+    const marked = !!S.flagged[S.i];
+    const flag = btn(marked ? "⚑ Marked for review" : "⚐ Mark for review", "review-flag" + (marked ? " on" : ""), () => {
+      if (S.flagged[S.i]) delete S.flagged[S.i]; else S.flagged[S.i] = 1;
+      quiz();
+    });
+    flag.setAttribute("aria-pressed", String(marked));
+    head.append(flag);
+  }
   const box = el("div", "opts");
   q.opts.forEach(o => {
     const b = btn(o, "opt", () => choose(o), done);
@@ -993,22 +1002,29 @@ function quiz() {
   app.append(nav);
   if (S.mock) {
     const g = el("div", "grid");
-    S.pool.forEach((_, i) => g.append(btn(i + 1, (S.ans[i] != null ? "ans " : "") + (i === S.i ? "cur" : ""), () => { S.i = i; quiz(); })));
+    S.pool.forEach((_, i) => {
+      const marked = !!S.flagged[i], answered = S.ans[i] != null;
+      const item = btn(i + 1, (answered ? "ans " : "") + (marked ? "flag " : "") + (i === S.i ? "cur" : ""), () => { S.i = i; quiz(); });
+      item.title = `Question ${i + 1}${answered ? " · answered" : " · unanswered"}${marked ? " · marked for review" : ""}`;
+      item.setAttribute("aria-label", item.title);
+      g.append(item);
+    });
     app.append(g);
   }
 }
 
 function finish() {
   clearInterval(timer);
-  let c = 0, w = 0, sk = 0; const by = {}, miss = [];
+  let c = 0, w = 0, sk = 0; const by = {}, miss = [], flagged = [];
   S.pool.forEach((q, i) => {
     const a = S.ans[i], b = by[q.subject] || (by[q.subject] = { c: 0, n: 0 }); b.n++;
     if (a == null) { sk++; miss.push(i); } else if (a === q.answer) { c++; b.c++; } else { w++; miss.push(i); }
+    if (S.flagged[i]) flagged.push({ q, a, n: i + 1 });
     if (S.mock && a != null) record(q, a === q.answer);
   });
   const marks = c - w * cfg.neg;
   app.replaceChildren(el("h1", 0, S.mock ? `${marks.toFixed(2)} marks` : `${c} / ${S.pool.length}`),
-    el("p", "sub", `${c} correct, ${w} wrong, ${sk} skipped` + (S.mock ? ` (${c} out of ${S.pool.length}${cfg.neg ? `, minus ${+cfg.neg.toFixed(2)} per wrong answer` : ""})` : "")),
+    el("p", "sub", `${c} correct, ${w} wrong, ${sk} skipped${flagged.length ? ` · ${flagged.length} marked for review` : ""}` + (S.mock ? ` (${c} out of ${S.pool.length}${cfg.neg ? `, minus ${+cfg.neg.toFixed(2)} per wrong answer` : ""})` : "")),
     el("h2", 0, "By subject"),
     el("table", "stats", null, Object.entries(by).map(([s, b]) => el("tr", 0, null, [el("td", 0, s), el("td", 0, `${b.c} / ${b.n}`)]))));
   const retry = miss.map(i => S.pool[i]), returnPage = S.returnPage;
@@ -1016,6 +1032,17 @@ function finish() {
     btn("Return to section", "btn", returnToQuizOrigin),
     btn(`Retry mistakes (${retry.length})`, "btn alt", () => begin(retry, false, returnPage), !retry.length)
   ]));
+  if (flagged.length) {
+    app.append(el("h2", 0, "Marked for review"));
+    flagged.forEach(({ q, a, n }) => {
+      const review = [el("p", "review-question", `Q${n}. ${q.q}`)];
+      review.push(el("p", a == null ? "review-status review-skipped" : a === q.answer ? "review-status review-right" : "review-status review-wrong",
+        a == null ? "Not answered" : `Your answer: ${a}`));
+      review.push(el("p", "review-status review-right", `Correct answer: ${q.answer}`));
+      if (q.exp) review.push(el("p", "sub", q.exp));
+      app.append(el("div", "rev", null, review));
+    });
+  }
   if (miss.length) app.append(el("h2", 0, "Review"));
   miss.forEach(i => {
     const q = S.pool[i], a = S.ans[i];
