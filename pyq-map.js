@@ -1,4 +1,4 @@
-// Verified topic analysis records for official APSSB papers.
+// Topic summaries linked to official APSSB PDFs; this is not a full transcription or answer key.
 // Format: [questionNo, officialSection, topic, subtopics[], questionSummary, pdfPage]
 const PYQ_ANALYSIS = {
   exam: "APSSB",
@@ -28,7 +28,6 @@ const PYQ_ANALYSIS = {
     [19, "General Awareness", "Science & Research", ["Indian Council of Medical Research"], "Original name of the organization that became ICMR", 8],
     [20, "General Awareness", "International Organizations & Current Affairs", ["Public health observances"], "Date of World Malaria Day", 8],
     [21, "General Awareness", "International Organizations & Current Affairs", ["Commonwealth Games 2026"], "Host city of the 2026 Commonwealth Games", 8],
-    [22, "General Awareness", "International Organizations & Current Affairs", ["FIFA World Cup 2026"], "Winner of the 2026 FIFA Men’s World Cup", 8],
     [23, "General Awareness", "Geography", ["North-Eastern India"], "Largest state by area in the North-Eastern region", 8],
     [24, "General Awareness", "Arunachal Pradesh GK", ["Namdapha Tiger Reserve"], "Year Namdapha was declared a Tiger Reserve", 8],
     [25, "General Awareness", "Arunachal Pradesh GK", ["Statehood of Arunachal Pradesh"], "Date Arunachal Pradesh became a full-fledged state", 8],
@@ -113,7 +112,7 @@ const PYQ_ANALYSIS = {
   ]
 };
 
-// Second APSSB Common Paper source. Rows use the same format as CHSLE above.
+// Source-less candidate analysis; do not surface these records until an official paper URL is added.
 const PYQ_ANALYSIS_ADDITIONAL = [{
   exam: "APSSB",
   paper: "CGLE",

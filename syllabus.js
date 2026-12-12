@@ -17,14 +17,14 @@ const SYLLABUS = [
     ["Aptitude", "Decision making and problem solving"],
     ["Aptitude", "General mental ability"],
     ["Aptitude", "Basic numeracy and data interpretation (Class X level)"]] },
-  { exam: "APPSC", paper: "Prelims Paper I: General Studies (200 marks)",
-    note: "Only the themes I found reported are listed here. Add the full topic list from the latest official notification at appsc.gov.in.",
+  { exam: "APPSC", paper: "Prelims Paper I: General Studies",
+    note: "This is a partial topic outline, not the full syllabus. Use the latest official APPSC notification for the authoritative syllabus and exam scheme.",
     items: [
     ["Science", "General science"],
     ["Environment", "General issues on environment"],
     ["Arunachal GK", "Topics specific to Arunachal Pradesh and the North East"]] },
-  { exam: "APPSC", paper: "Prelims Paper II: Aptitude (200 marks, minimum 33%)",
-    note: "Themes as reported; confirm against the official notification.",
+  { exam: "APPSC", paper: "Prelims Paper II: Aptitude (CSAT)",
+    note: "This outline is partial. Confirm the current marks, qualifying threshold and complete syllabus against the latest official APPSC notification.",
     items: [
     ["Aptitude", "Comprehension"],
     ["Aptitude", "Decision making"],

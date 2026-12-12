@@ -637,3 +637,227 @@ select {
   .topic-practice-search { margin-bottom: 14px; }
   .topic-card-grid { columns: 1; }
 }
+
+/* APQuiz study-desk refresh */
+:root {
+  --ink: #20352f;
+  --mute: #66776f;
+  --bg: #f3f5ef;
+  --card: #fff;
+  --line: #dce5dc;
+  --accent: #176957;
+  --accent-dark: #104c40;
+  --accent-soft: #e7f2ed;
+  --shadow: 0 12px 32px rgba(27, 55, 45, .08);
+}
+body {
+  background:
+    radial-gradient(ellipse at 9% 0%, rgba(216, 232, 214, .42), transparent 34rem),
+    var(--bg);
+  color: var(--ink);
+}
+#app { max-width: 1320px; padding: clamp(16px, 3.2vw, 42px); }
+h1 { color: #173a32; }
+.btn { border-color: var(--accent); background: var(--accent); }
+.btn:hover:not(:disabled) { background: var(--accent-dark); }
+.btn.alt { border-color: #cbd9d0; color: var(--accent-dark); }
+.btn.alt:hover:not(:disabled) { border-color: #88aa9a; background: var(--accent-soft); }
+.tabs { border-color: #d8e2d9; background: #e9eee8; }
+.tab { flex: 0 0 auto; white-space: nowrap; }
+.tab.on { background: var(--accent); }
+.chip.on { border-color: var(--accent); background: var(--accent); }
+.side, .filter-panel, .practice-panel, .progress-panel,
+.paper-card, .apssb-card, .india-map-panel {
+  border-color: var(--line);
+  box-shadow: 0 8px 24px rgba(27, 55, 45, .045);
+}
+.exam-home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 980px);
+  min-height: 270px;
+  justify-content: center;
+  margin: clamp(20px, 5vw, 60px) auto 22px;
+  padding: clamp(28px, 5vw, 54px);
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #123f37 0%, #176957 64%, #347d61 100%);
+  box-shadow: 0 22px 50px rgba(21, 64, 51, .2);
+}
+.exam-home-hero::before, .exam-home-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+}
+.exam-home-hero::before { width: 360px; height: 360px; right: -120px; top: -190px; }
+.exam-home-hero::after { width: 260px; height: 260px; right: -65px; top: -140px; }
+.exam-home-hero .brand-mark {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.14);
+  color: #fff;
+}
+.exam-home-hero .eyebrow { color: #c5e3d4; }
+.exam-home-hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.exam-home-hero .sub { max-width: 580px; color: #e0eee7; font-size: 1.03rem; }
+.home-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 980px);
+  margin: 0 auto 22px;
+}
+.home-highlight {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #dfe7df;
+  border-radius: 12px;
+  background: rgba(255,255,255,.78);
+}
+.home-highlight strong { color: var(--accent-dark); font-size: 1.15rem; white-space: nowrap; }
+.home-highlight span { color: var(--mute); font-size: .79rem; line-height: 1.35; }
+.exam-choice-grid { gap: 16px; }
+.exam-choice-card {
+  min-height: 150px;
+  border-color: #dce5dc;
+  border-radius: 17px;
+  box-shadow: 0 8px 22px rgba(27, 55, 45, .055);
+}
+.exam-choice-card:hover, .exam-section-card:hover {
+  border-color: #8db4a0;
+  box-shadow: 0 14px 34px rgba(27, 55, 45, .12);
+}
+.exam-choice-icon { background: #e7f2ed; color: var(--accent-dark); }
+.exam-choice-tag { background: #eef4e8; color: #486341; }
+.exam-home-foot { max-width: 720px; margin: 18px auto; }
+.exam-section-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 4vw, 36px);
+  border-color: #d9e3da;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fff 0%, #edf5ee 100%);
+}
+.exam-section-hero .portal-brand { border-bottom-color: #dce5dc; }
+.exam-section-grid { gap: 16px; }
+.exam-section-card {
+  min-height: 174px;
+  border-color: #dce5dc;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(27, 55, 45, .055);
+}
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+.dashboard-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.dashboard-metric strong { color: var(--accent-dark); font-size: 1.15rem; }
+.dashboard-metric span { color: var(--mute); font-size: .8rem; }
+.apssb-hero {
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #123f37 0%, #176957 72%, #347d61 100%);
+  box-shadow: 0 20px 44px rgba(21, 64, 51, .17);
+}
+.apssb-hero h1, .apssb-hero .sub { color: #fff; }
+.apssb-kicker { color: #c5e3d4; }
+.apssb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  margin: 12px 0 18px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #e9eee8;
+}
+.apssb-nav .tab { flex: 1 1 auto; }
+.apssb-nav .tab.nav-home { margin-left: auto; }
+.apssb-stat, .apssb-paper-card { border-color: var(--line); }
+.apssb-stat strong { color: var(--accent-dark); }
+.apssb-card { border-radius: 15px; }
+.apssb-tag { background: var(--accent-soft); color: var(--accent-dark); }
+.apssb-source { border-color: #bacdbf; background: #f7faf6; }
+.topic-subject-card { border-color: var(--line); background: #fff; box-shadow: 0 5px 16px rgba(27,55,45,.035); }
+.topic-subject-heading { background: #eaf2eb; color: #224b3e; }
+.topic-card-topic:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-dark); }
+.material-group { margin: 24px 0; }
+.material-group > h2, .official-papers > h2 { margin: 0 0 12px; color: #294a3d; font-size: 1.05rem; }
+.material-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+.material-group > h2 { grid-column: 1 / -1; }
+.material-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.material-link {
+  display: inline-block;
+  color: var(--accent-dark);
+  font-weight: 750;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.material-link:hover { text-decoration: underline; }
+.material-card .sub { margin-top: 8px; }
+.official-papers { display: grid; gap: 12px; margin: 24px 0; }
+.official-papers > h2 { margin-bottom: 0; }
+.paper-card { display: grid; gap: 12px; }
+.paper-card .section-note { line-height: 1.5; }
+.paper-card > .section-note { margin: 0; }
+.paper-card .paper-actions { margin-top: 2px; }
+.pyq-map-subject { border-top-color: var(--line); }
+.review-status, .answer-status { font-variant-numeric: tabular-nums; }
+.review-flag {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #d5b979;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #70520c;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.review-flag:hover { background: #fff0c8; }
+.review-flag.on { border-style: dashed; background: #ffedbd; color: #5b4100; }
+.grid button.flag { border: 1px dashed #9b6b0c; background: #fff3d4; color: #644700; }
+.grid button.flag.cur { outline-color: #9b6b0c; }
+@media (max-width: 650px) {
+  #app { padding: 16px 13px 28px; }
+  .exam-home-hero { min-height: 250px; margin-top: 18px; padding: 26px 18px; border-radius: 19px; }
+  .home-highlights, .dashboard-metrics { grid-template-columns: 1fr; gap: 8px; }
+  .home-highlight, .dashboard-metric { justify-content: space-between; }
+  .exam-choice-card { min-height: 132px; }
+  .apssb-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .apssb-nav .tab { flex: 0 0 auto; }
+  .apssb-nav .tab.nav-home { margin-left: 0; }
+  .material-group { grid-template-columns: 1fr; }
+  .paper-card { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
